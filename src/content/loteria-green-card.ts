@@ -1,0 +1,58 @@
+import { defineGuide } from '../lib/guide-types';
+import type { Helpers } from '../lib/guide-types';
+const d = (H: Helpers) => ({ v: H.P.dv });
+export default defineGuide({
+  id: 'loteria-green-card', order: 70, mini: 'dv',
+  related: ['visa-h-2b', 'visa-h-2a', 'itin'],
+  sources: ['cfr4233', 'cfr221', 'frDv'],
+  es: {
+    slug: 'loteria-green-card', nav: 'Lotería de visas', card: 'Los requisitos personales de la lotería de visas y lo que cuesta de verdad.',
+    title: 'Lotería green card (visas DV): requisitos y costo real',
+    description: 'Lotería de visas (DV green card): compruebe si cumple los requisitos de estudios o experiencia y de pasaporte, cuánto cuesta inscribirse y cómo evitar fraudes.',
+    h1: 'Lotería de visas: ¿puede participar y qué necesita?',
+    intro: 'La lotería de visas de diversidad reparte residencias por sorteo, con requisitos fijados por reglamento. Responda tres preguntas y vea si cumple los personales.',
+    resume: (H) => { const { v } = d(H); return `<p>La lotería green card, cuyo nombre oficial es programa de visas de diversidad o DV, sortea cada año visas de inmigrante entre personas nacidas en países con poca inmigración hacia Estados Unidos. El reglamento federal pide dos cosas a cada participante. Primero, formación: haber terminado la educación secundaria o su equivalente, o tener ${v.expAnios} años de experiencia, dentro de los últimos ${v.enAnios}, en una ocupación que exige al menos ${v.expAnios} años de formación o experiencia. Segundo, desde la regla final de 2026, un pasaporte válido y sin vencer, cuyo número y cuya página de datos escaneada se incluyen en la inscripción. La inscripción cuesta ${H.usd(v.registro)} y se hace solo en el sitio del Departamento de Estado, durante un periodo de al menos ${v.periodoMinDias} días. Quien resulta seleccionado paga después ${H.usd(v.visa)} por la solicitud de visa. Solo se admite una inscripción por persona y por año.</p>`; },
+    body: (H) => { const { v } = d(H); return `<h2>Estudios o experiencia: basta una de las dos</h2>
+<p>El ${H.src('cfr4233', 'reglamento 22 CFR 42.33')} exige educación secundaria completa o su equivalente. Quien no la tiene puede calificar por experiencia: ${v.expAnios} años, dentro de los ${v.enAnios} anteriores a la solicitud de la visa, en una ocupación que requiere al menos ${v.expAnios} años de formación o experiencia. Los cónsules deciden qué ocupaciones califican con la base de datos O*NET del Departamento de Trabajo. El requisito se comprueba con documentos antes de emitir la visa.</p>
+<h2>El pasaporte, obligatorio desde 2026</h2>
+<p>La ${H.src('frDv', 'regla final publicada el 11 de marzo de 2026')} exige indicar en la inscripción el número de un pasaporte válido y sin vencer, y adjuntar el escaneo de la página de datos y de firma. Las excepciones son limitadas. Si su pasaporte está vencido, renuévelo antes de que abra el periodo de inscripción.</p>
+<h2>Lo que cuesta de verdad</h2>
+${H.table(['Pago', 'Cuándo', 'Monto'], [['Tarifa de inscripción', 'Al inscribirse en línea', H.usd(v.registro)], ['Tarifa de solicitud de visa DV', 'Solo si sale seleccionado, antes de la entrevista', H.usd(v.visa)]], 'Tabla de tarifas consulares, 22 CFR 22.1, punto 33', ['l', 'l', 'r'])}
+<p>A eso se suman el examen médico y los documentos, que no fijan estas tablas. Ser seleccionado no garantiza la visa: el reglamento dice que el derecho termina a la medianoche del último día del año fiscal del programa.</p>
+<h2>El país de nacimiento y las fechas</h2>
+<p>La lista de países admitidos y las fechas de inscripción las publica cada año el Departamento de Estado en sus instrucciones oficiales. No pudimos leer esas instrucciones en su sitio al preparar esta página, así que no reproducimos ni la lista ni las fechas: consúltelas en travel.state.gov antes de inscribirse. Lo que sí fija el reglamento es que el periodo dura al menos ${v.periodoMinDias} días.</p>
+<h2>Cómo reconocer un fraude</h2>
+<p>La inscripción es electrónica, personal y cuesta ${H.usd(v.registro)}. Nadie puede aumentar sus posibilidades ni «garantizar» un cupo. Más de una inscripción por persona en el mismo año las anula todas. Mientras espera, vea otras vías temporales de trabajo: ${H.a('visa-h-2b', 'la visa H-2B')} y ${H.a('visa-h-2a', 'la visa H-2A')}.</p>`; },
+    faqs: (H) => { const { v } = d(H); return [
+      { q: '¿Cuánto cuesta inscribirse en la lotería de visas?', a: `La tabla de tarifas consulares fija una tarifa de inscripción de ${H.usd(v.registro)}, que se cobra por vía electrónica al registrarse. No hay otro pago en esa etapa. Solo quien resulta seleccionado paga después la tarifa de solicitud de visa de diversidad, ${H.usd(v.visa)} por persona. Cualquier «servicio» que cobre más por inscribirlo es un intermediario privado, no el gobierno.` },
+      { q: '¿Puedo participar en la lotería de visas sin pasaporte?', a: 'En general, no. Desde la regla final de marzo de 2026, la inscripción exige el número de un pasaporte válido y sin vencer, además del escaneo de su página de datos y firma. El reglamento prevé unas pocas excepciones, remitiendo a los casos en que no se exige pasaporte para la visa. Solo las inscripciones que cumplen todos los requisitos entran en el sorteo.' },
+      { q: '¿Qué estudios piden para la lotería de visas?', a: `Educación secundaria completa o su equivalente, es decir, un ciclo de estudios comparable a los doce años de escuela primaria y secundaria de Estados Unidos. Si no los tiene, puede calificar con ${v.expAnios} años de experiencia laboral reciente en una ocupación que exige ese mismo tiempo de formación. Basta cumplir una de las dos condiciones, y se prueba con documentos en la entrevista.` },
+      { q: '¿Puedo inscribirme dos veces en la lotería de visas para tener más posibilidades?', a: 'No. El reglamento permite una sola petición por persona en cada año fiscal, y si alguien presenta más de una, todas quedan anuladas y la persona pierde la posibilidad de ser considerada ese año. Tampoco sirve que otra persona lo inscriba por usted una segunda vez: la regla cuenta las peticiones hechas por usted o en su nombre.' },
+    ]; },
+  },
+  en: {
+    slug: 'green-card-lottery-requirements', nav: 'Visa lottery', card: 'The personal requirements of the visa lottery and what it really costs.',
+    title: 'Green card lottery (DV visas): requirements, real cost',
+    description: 'Green card lottery (Diversity Visa): check whether you meet the education or work experience and passport requirements, what entering costs, how to spot fraud.',
+    h1: 'Visa lottery: can you enter and what do you need?',
+    intro: 'The Diversity Visa lottery hands out green cards by random draw, under requirements set by regulation. Answer three questions and see if you meet the personal ones.',
+    resume: (H) => { const { v } = d(H); return `<p>The green card lottery, officially the Diversity Visa or DV program, draws immigrant visas each year among people born in countries with low immigration to the United States. The federal regulation asks two things of every entrant. First, background: a completed high school education or its equivalent, or ${v.expAnios} years of work experience, within the last ${v.enAnios}, in an occupation requiring at least ${v.expAnios} years of training or experience. Second, since the 2026 final rule, a valid, unexpired passport, whose number and scanned biographic page go into the entry. Entering costs ${H.usd(v.registro)} and is done only on the State Department website, during a period of at least ${v.periodoMinDias} days. Anyone selected later pays ${H.usd(v.visa)} for the visa application. Only one entry per person per year is allowed.</p>`; },
+    body: (H) => { const { v } = d(H); return `<h2>Education or experience: one is enough</h2>
+<p>${H.src('cfr4233', 'Regulation 22 CFR 42.33')} requires a completed high school education or its equivalent. Without it, you can qualify through experience: ${v.expAnios} years, within the ${v.enAnios} years before the visa application, in an occupation requiring at least ${v.expAnios} years of training or experience. Consular officers decide which occupations qualify using the Labor Department's O*NET database. The requirement is checked against documents before a visa is issued.</p>
+<h2>The passport, required since 2026</h2>
+<p>The ${H.src('frDv', 'final rule published on March 11, 2026')} requires the entry to give the number of a valid, unexpired passport and to attach a scan of its biographic and signature page. Exceptions are limited. If your passport has expired, renew it before the registration period opens.</p>
+<h2>What it really costs</h2>
+${H.table(['Payment', 'When', 'Amount'], [['Registration fee', 'When you enter online', H.usd(v.registro)], ['DV visa application fee', 'Only if selected, before the interview', H.usd(v.visa)]], 'Schedule of Fees for Consular Services, 22 CFR 22.1, item 33', ['l', 'l', 'r'])}
+<p>On top come the medical exam and documents, which these schedules do not set. Being selected does not guarantee a visa: the regulation says the entitlement ends at midnight on the last day of the program's fiscal year.</p>
+<h2>Country of birth and dates</h2>
+<p>The list of eligible countries and the registration dates are published each year by the State Department in its official instructions. We could not read those instructions on its site while preparing this page, so we reproduce neither the list nor the dates: check them on travel.state.gov before you enter. What the regulation does fix is that the period lasts at least ${v.periodoMinDias} days.</p>
+<h2>How to spot fraud</h2>
+<p>Registration is electronic, personal and costs ${H.usd(v.registro)}. Nobody can raise your chances or “guarantee” a slot. More than one entry per person in the same year voids them all. While you wait, look at temporary work routes: ${H.a('visa-h-2b', 'the H-2B visa')} and ${H.a('visa-h-2a', 'the H-2A visa')}.</p>`; },
+    faqs: (H) => { const { v } = d(H); return [
+      { q: 'How much does it cost to enter the visa lottery?', a: `The consular fee schedule sets a registration fee of ${H.usd(v.registro)}, collected electronically when you register. There is no other payment at that stage. Only those selected later pay the Diversity Visa application fee, ${H.usd(v.visa)} per person. Any “service” charging more to enter you is a private middleman, not the government.` },
+      { q: 'Can I enter the visa lottery without a passport?', a: 'Generally, no. Since the final rule of March 2026, the entry requires the number of a valid, unexpired passport, plus a scan of its biographic and signature page. The regulation provides a few exceptions, pointing to the cases where no passport is required for the visa. Only entries that meet every requirement go into the draw.' },
+      { q: 'What education does the visa lottery require?', a: `A completed high school education or its equivalent, meaning a course of study comparable to the twelve years of elementary and secondary school in the United States. Without it, you can qualify with ${v.expAnios} years of recent work experience in an occupation that needs that much training. Meeting one of the two conditions is enough, and you prove it with documents at the interview.` },
+      { q: 'Can I enter the visa lottery twice to improve my chances?', a: 'No. The regulation allows a single petition per person in each fiscal year, and if someone files more than one, all of them are void and the person cannot be considered that year. Having someone else enter you a second time does not help either: the rule counts petitions submitted by you or on your behalf.' },
+    ]; },
+  },
+});

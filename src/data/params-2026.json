@@ -1,0 +1,868 @@
+{
+ "_lisezmoi": "Tous les paramètres du site (MASTERFACTORY §4). Chaque valeur a été lue le retrieved_at sur la source officielle citée dans `_src` (clé de `sources`). `_extrait` : lu via un extrait ou un intermédiaire, à relire avant mise en ligne. Exercice fédéral : les frais H.R. 1 changent chaque 1er octobre (FY 2028 : avis attendu vers le 2027-10-01).",
+ "year": 2026,
+ "retrieved_at": "2026-11-26",
+ "valid_from": "2026-10-16",
+ "valid_to": "2027-09-30",
+ "fy": {
+  "2026": {
+   "desde": "2026-01-01",
+   "hasta": "2026-10-15",
+   "hr1": {
+    "eadInicial": 560,
+    "eadRenov": 280,
+    "eadRenovAsilo": 275,
+    "i589": 100,
+    "asiloAnual": 102,
+    "tps": 510,
+    "parole": 1020
+   },
+   "_src": "fr2027"
+  },
+  "2027": {
+   "desde": "2026-10-16",
+   "hasta": "2027-09-30",
+   "hr1": {
+    "eadInicial": 570,
+    "eadRenov": 280,
+    "eadRenovAsilo": 275,
+    "i589": 100,
+    "asiloAnual": 105,
+    "tps": 520,
+    "parole": 1050
+   },
+   "_src": "fr2027, g1055"
+  }
+ },
+ "i765": {
+  "papel": 520,
+  "linea": 470,
+  "_src": "g1055 (Annexe C, p. 51-52)"
+ },
+ "i821": {
+  "biometria": 30,
+  "reinscripcion": 0,
+  "_src": "g1055 (p. 24-25) : initial 520 $ + biométrie 30 $ ; réinscription 0 $ + biométrie 30 $"
+ },
+ "i821d": 85,
+ "i131": {
+  "papel": 630,
+  "linea": 580,
+  "_src": "g1055 (p. 42-45)"
+ },
+ "msL": "2026-02-05",
+ "asilo": {
+  "plazoAnios": 1,
+  "eadDias": 150,
+  "eadMinDias": 180,
+  "uscisDias": 30,
+  "aafPagoDias": 30,
+  "_src": "cfr2084, cfr2087, i589"
+ },
+ "ead": {
+  "autoExtFin": "2025-10-30",
+  "autoExtDias": 540,
+  "renovarDesdeDias": 180,
+  "renovarMinDias": 90,
+  "_src": "cfr274a13, frEad, i765"
+ },
+ "daca": {
+  "renovarDesdeDias": 150,
+  "renovarHastaDias": 120,
+  "paginaFecha": "2025-01-24",
+  "_src": "daca"
+ },
+ "tps": {
+  "paginaFecha": "2026-10-20",
+  "paises": [
+   {
+    "id": "sv",
+    "es": "El Salvador",
+    "en": "El Salvador",
+    "estado": "vigente",
+    "nota": "sinFecha"
+   },
+   {
+    "id": "lb",
+    "es": "Líbano",
+    "en": "Lebanon",
+    "estado": "vigente",
+    "fecha": "2026-11-27",
+    "nota": "prorroga"
+   },
+   {
+    "id": "sd",
+    "es": "Sudán",
+    "en": "Sudan",
+    "estado": "vigente",
+    "nota": "sinFecha"
+   },
+   {
+    "id": "ua",
+    "es": "Ucrania",
+    "en": "Ukraine",
+    "estado": "vigente",
+    "nota": "sinFecha"
+   },
+   {
+    "id": "ve",
+    "es": "Venezuela",
+    "en": "Venezuela",
+    "estado": "terminado",
+    "fecha": "2025-11-07",
+    "nota": "venezuela"
+   },
+   {
+    "id": "hn",
+    "es": "Honduras",
+    "en": "Honduras",
+    "estado": "terminado",
+    "fecha": "2025-09-08",
+    "nota": "litigio"
+   },
+   {
+    "id": "ni",
+    "es": "Nicaragua",
+    "en": "Nicaragua",
+    "estado": "terminado",
+    "fecha": "2025-09-08",
+    "nota": "litigio"
+   },
+   {
+    "id": "np",
+    "es": "Nepal",
+    "en": "Nepal",
+    "estado": "terminado",
+    "fecha": "2025-08-05",
+    "nota": "litigio"
+   },
+   {
+    "id": "ht",
+    "es": "Haití",
+    "en": "Haiti",
+    "estado": "terminado",
+    "fecha": "2026-07-27",
+    "nota": "scotus"
+   },
+   {
+    "id": "sy",
+    "es": "Siria",
+    "en": "Syria",
+    "estado": "terminado",
+    "fecha": "2026-07-27",
+    "nota": "scotus"
+   },
+   {
+    "id": "ye",
+    "es": "Yemen",
+    "en": "Yemen",
+    "estado": "terminado",
+    "fecha": "2026-07-20",
+    "nota": "scotus"
+   },
+   {
+    "id": "so",
+    "es": "Somalia",
+    "en": "Somalia",
+    "estado": "terminado",
+    "fecha": "2026-08-14",
+    "nota": "scotus"
+   },
+   {
+    "id": "ss",
+    "es": "Sudán del Sur",
+    "en": "South Sudan",
+    "estado": "terminado",
+    "fecha": "2026-08-07",
+    "nota": "scotus"
+   },
+   {
+    "id": "mm",
+    "es": "Birmania (Myanmar)",
+    "en": "Burma (Myanmar)",
+    "estado": "terminado",
+    "fecha": "2026-08-07",
+    "nota": "scotus"
+   },
+   {
+    "id": "et",
+    "es": "Etiopía",
+    "en": "Ethiopia",
+    "estado": "terminado",
+    "fecha": "2026-08-18",
+    "nota": "scotus"
+   },
+   {
+    "id": "af",
+    "es": "Afganistán",
+    "en": "Afghanistan",
+    "estado": "anterior"
+   },
+   {
+    "id": "cm",
+    "es": "Camerún",
+    "en": "Cameroon",
+    "estado": "anterior"
+   },
+   {
+    "id": "gn",
+    "es": "Guinea",
+    "en": "Guinea",
+    "estado": "anterior"
+   },
+   {
+    "id": "lr",
+    "es": "Liberia",
+    "en": "Liberia",
+    "estado": "anterior"
+   },
+   {
+    "id": "sl",
+    "es": "Sierra Leona",
+    "en": "Sierra Leone",
+    "estado": "anterior"
+   }
+  ],
+  "venezuela2023": "2025-10-03",
+  "venezuelaEad": "2026-10-02",
+  "litigioVacatur": "2025-12-31",
+  "litigioStay": "2026-02-09",
+  "scotus": "2026-06-25",
+  "_src": "tps"
+ },
+ "visaU": {
+  "tope": 10000,
+  "anios": 4,
+  "presenciaAnios": 3,
+  "ausenciaUnaDias": 90,
+  "ausenciaTotalDias": 180,
+  "i918": 0,
+  "i192": 0,
+  "i192General": 1100,
+  "eadInicial": 0,
+  "_src": "cfr21414, cfr24524, g1055 (p. 11, 31, 54)"
+ },
+ "itin": {
+  "semanas": 7,
+  "semanasLargoMin": 9,
+  "semanasLargoMax": 11,
+  "temporadaDesde": "01-15",
+  "temporadaHasta": "04-30",
+  "noUsoAnios": 3,
+  "_src": "itin, itinApply, itinRenew"
+ },
+ "h2": {
+  "maxAnios": 3,
+  "fueraDias": 60,
+  "garantia": 0.75,
+  "transporte": 0.5,
+  "h2bPeriodoSemanas": 12,
+  "h2bPeriodoCortoSemanas": 6,
+  "h2bCortoDias": 120,
+  "h2bTope": 66000,
+  "h2bMitad": 33000,
+  "h2bAlcanzado": "2026-09-04",
+  "h2bPagina": "2026-09-11",
+  "_src": "cfr2142, cfr655122, cfr65520, h2bcap"
+ },
+ "dv": {
+  "registro": 1,
+  "visa": 330,
+  "expAnios": 2,
+  "enAnios": 5,
+  "periodoMinDias": 30,
+  "_src": "cfr4233, cfr221, frDv"
+ },
+ "bancarrota": {
+  "cap7": {
+   "ley": 245,
+   "admin": 78,
+   "sindico": 15
+  },
+  "cap13": {
+   "ley": 235,
+   "admin": 78
+  },
+  "tarifasDesde": "2023-12-01",
+  "exencionPobreza": 1.5,
+  "mesesIngreso": 6,
+  "medianaDesde": "2026-12-01",
+  "extraPorPersona": 11100,
+  "mediana": {
+   "AL": [
+    64039,
+    78144,
+    93610,
+    109489
+   ],
+   "AK": [
+    80856,
+    112922,
+    117696,
+    126552
+   ],
+   "AZ": [
+    75555,
+    90617,
+    101269,
+    122032
+   ],
+   "AR": [
+    59253,
+    75219,
+    78649,
+    96840
+   ],
+   "CA": [
+    81663,
+    102298,
+    120213,
+    140885
+   ],
+   "CO": [
+    85946,
+    109235,
+    131286,
+    156866
+   ],
+   "CT": [
+    89029,
+    109649,
+    136767,
+    166986
+   ],
+   "DE": [
+    80816,
+    101327,
+    118738,
+    127600
+   ],
+   "DC": [
+    93268,
+    168520,
+    168520,
+    216163
+   ],
+   "FL": [
+    72098,
+    87396,
+    100486,
+    119299
+   ],
+   "GA": [
+    69333,
+    87362,
+    102553,
+    118820
+   ],
+   "HI": [
+    89642,
+    101194,
+    125986,
+    150350
+   ],
+   "ID": [
+    76002,
+    85458,
+    106026,
+    118396
+   ],
+   "IL": [
+    74884,
+    93061,
+    114686,
+    140668
+   ],
+   "IN": [
+    65658,
+    80857,
+    100438,
+    117908
+   ],
+   "IA": [
+    68803,
+    88165,
+    103981,
+    122967
+   ],
+   "KS": [
+    69680,
+    85469,
+    103890,
+    120456
+   ],
+   "KY": [
+    62930,
+    74028,
+    89873,
+    110042
+   ],
+   "LA": [
+    56932,
+    74701,
+    82348,
+    111537
+   ],
+   "ME": [
+    74527,
+    94366,
+    114085,
+    137199
+   ],
+   "MD": [
+    89482,
+    117801,
+    144127,
+    171364
+   ],
+   "MA": [
+    89179,
+    111191,
+    141709,
+    185278
+   ],
+   "MI": [
+    69577,
+    84104,
+    102892,
+    125906
+   ],
+   "MN": [
+    77140,
+    100901,
+    130664,
+    152087
+   ],
+   "MS": [
+    52930,
+    66213,
+    79203,
+    100104
+   ],
+   "MO": [
+    65951,
+    83660,
+    100252,
+    122869
+   ],
+   "MT": [
+    77496,
+    90924,
+    112046,
+    123999
+   ],
+   "NE": [
+    66600,
+    90849,
+    107655,
+    130425
+   ],
+   "NV": [
+    71086,
+    90971,
+    101284,
+    116683
+   ],
+   "NH": [
+    91476,
+    111433,
+    150589,
+    175662
+   ],
+   "NJ": [
+    91044,
+    109957,
+    135835,
+    170493
+   ],
+   "NM": [
+    66533,
+    81969,
+    89104,
+    96588
+   ],
+   "NY": [
+    73354,
+    93084,
+    115229,
+    143194
+   ],
+   "NC": [
+    70126,
+    86974,
+    99925,
+    121355
+   ],
+   "ND": [
+    75968,
+    96819,
+    110277,
+    134842
+   ],
+   "OH": [
+    67830,
+    83560,
+    101158,
+    125047
+   ],
+   "OK": [
+    62536,
+    78377,
+    89289,
+    103348
+   ],
+   "OR": [
+    77737,
+    95333,
+    113666,
+    138109
+   ],
+   "PA": [
+    72792,
+    88912,
+    113089,
+    136650
+   ],
+   "RI": [
+    79829,
+    98054,
+    121712,
+    146474
+   ],
+   "SC": [
+    65934,
+    82117,
+    92672,
+    114866
+   ],
+   "SD": [
+    67086,
+    92160,
+    109701,
+    110043
+   ],
+   "TN": [
+    68794,
+    83038,
+    98638,
+    114976
+   ],
+   "TX": [
+    69874,
+    87570,
+    102464,
+    120989
+   ],
+   "UT": [
+    85650,
+    95373,
+    117428,
+    126150
+   ],
+   "VT": [
+    74424,
+    96256,
+    134928,
+    134928
+   ],
+   "VA": [
+    83324,
+    104044,
+    133175,
+    157097
+   ],
+   "WA": [
+    89713,
+    108595,
+    131135,
+    152962
+   ],
+   "WV": [
+    63329,
+    67171,
+    84717,
+    100394
+   ],
+   "WI": [
+    72447,
+    89694,
+    111437,
+    132488
+   ],
+   "WY": [
+    83518,
+    91517,
+    98652,
+    116033
+   ],
+   "PR": [
+    32447,
+    32447,
+    41428,
+    51959
+   ]
+  },
+  "_src": "usc1930 (lu via Cornell LII : _extrait), uscourts, ust, ustTabla, usc707"
+ },
+ "sources": {
+  "g1055": {
+   "url": "https://www.uscis.gov/g-1055",
+   "label": {
+    "es": "USCIS: Formulario G-1055, tabla de tarifas (edición 11/19/26)",
+    "en": "USCIS: Form G-1055, Fee Schedule (edition 11/19/26)"
+   },
+   "published": "2026-11-19"
+  },
+  "fr2027": {
+   "url": "https://www.federalregister.gov/d/2026-20187",
+   "label": {
+    "es": "Federal Register: ajuste por inflación de las tarifas de inmigración de la ley H.R. 1 para el año fiscal 2027 (91 FR 62540)",
+    "en": "Federal Register: inflation adjustment of the H.R. 1 immigration fees for fiscal year 2027 (91 FR 62540)"
+   },
+   "published": "2026-10-01"
+  },
+  "frParole": {
+   "url": "https://www.federalregister.gov/d/2026-20185",
+   "label": {
+    "es": "Federal Register: aviso de CBP sobre las tarifas de inmigración de la ley H.R. 1 (año fiscal 2027)",
+    "en": "Federal Register: CBP notice on the H.R. 1 immigration fees (fiscal year 2027)"
+   },
+   "published": "2026-10-01"
+  },
+  "frEad": {
+   "url": "https://www.federalregister.gov/d/2026-20955",
+   "label": {
+    "es": "Federal Register: regla final que elimina la prórroga automática de los permisos de trabajo en renovación",
+    "en": "Federal Register: final rule removing the automatic extension of employment authorization documents on renewal"
+   },
+   "published": "2026-10-14"
+  },
+  "cfr2084": {
+   "url": "https://www.ecfr.gov/current/title-8/section-208.4",
+   "label": {
+    "es": "eCFR: 8 CFR 208.4, plazo de un año para presentar la solicitud de asilo",
+    "en": "eCFR: 8 CFR 208.4, one-year deadline to file for asylum"
+   }
+  },
+  "cfr2087": {
+   "url": "https://www.ecfr.gov/current/title-8/section-208.7",
+   "label": {
+    "es": "eCFR: 8 CFR 208.7, autorización de empleo del solicitante de asilo",
+    "en": "eCFR: 8 CFR 208.7, employment authorization for asylum applicants"
+   }
+  },
+  "cfr274a13": {
+   "url": "https://www.ecfr.gov/current/title-8/section-274a.13",
+   "label": {
+    "es": "eCFR: 8 CFR 274a.13, solicitud de autorización de empleo y prórroga automática",
+    "en": "eCFR: 8 CFR 274a.13, application for employment authorization and automatic extension"
+   }
+  },
+  "i765": {
+   "url": "https://www.uscis.gov/i-765",
+   "label": {
+    "es": "USCIS: Formulario I-765, solicitud de autorización de empleo",
+    "en": "USCIS: Form I-765, Application for Employment Authorization"
+   },
+   "published": "2026-11-24"
+  },
+  "i589": {
+   "url": "https://www.uscis.gov/i-589",
+   "label": {
+    "es": "USCIS: Formulario I-589, solicitud de asilo, y tarifa anual de asilo",
+    "en": "USCIS: Form I-589, Application for Asylum, and the Annual Asylum Fee"
+   },
+   "published": "2026-11-19"
+  },
+  "tps": {
+   "url": "https://www.uscis.gov/humanitarian/temporary-protected-status",
+   "label": {
+    "es": "USCIS: Estatus de Protección Temporal, países designados y terminados",
+    "en": "USCIS: Temporary Protected Status, designated and terminated countries"
+   },
+   "published": "2026-10-20"
+  },
+  "i821": {
+   "url": "https://www.uscis.gov/i-821",
+   "label": {
+    "es": "USCIS: Formulario I-821, solicitud de Estatus de Protección Temporal",
+    "en": "USCIS: Form I-821, Application for Temporary Protected Status"
+   },
+   "published": "2026-09-30"
+  },
+  "daca": {
+   "url": "https://www.uscis.gov/DACA",
+   "label": {
+    "es": "USCIS: Consideración de Acción Diferida para los Llegados en la Infancia (DACA)",
+    "en": "USCIS: Consideration of Deferred Action for Childhood Arrivals (DACA)"
+   },
+   "published": "2025-01-24"
+  },
+  "i134a": {
+   "url": "https://www.uscis.gov/i-134a",
+   "label": {
+    "es": "USCIS: Formulario I-134A, pausa en la aceptación",
+    "en": "USCIS: Form I-134A, acceptance paused"
+   },
+   "published": "2025-01-28"
+  },
+  "cfr21414": {
+   "url": "https://www.ecfr.gov/current/title-8/section-214.14",
+   "label": {
+    "es": "eCFR: 8 CFR 214.14, extranjeros víctimas de ciertos delitos (visa U)",
+    "en": "eCFR: 8 CFR 214.14, alien victims of certain qualifying criminal activity (U visa)"
+   }
+  },
+  "cfr24524": {
+   "url": "https://www.ecfr.gov/current/title-8/section-245.24",
+   "label": {
+    "es": "eCFR: 8 CFR 245.24, ajuste de estatus de los titulares de visa U",
+    "en": "eCFR: 8 CFR 245.24, adjustment of status of U nonimmigrants"
+   }
+  },
+  "itin": {
+   "url": "https://www.irs.gov/individuals/individual-taxpayer-identification-number",
+   "label": {
+    "es": "IRS: número de identificación personal del contribuyente (ITIN)",
+    "en": "IRS: Individual Taxpayer Identification Number (ITIN)"
+   },
+   "published": "2026-10-28"
+  },
+  "itinApply": {
+   "url": "https://www.irs.gov/tin/itin/how-to-apply-for-an-itin",
+   "label": {
+    "es": "IRS: cómo solicitar un ITIN",
+    "en": "IRS: How to apply for an ITIN"
+   },
+   "published": "2026-10-27"
+  },
+  "itinRenew": {
+   "url": "https://www.irs.gov/tin/itin/renew-an-itin",
+   "label": {
+    "es": "IRS: renovar un ITIN",
+    "en": "IRS: Renew an ITIN"
+   },
+   "published": "2026-11-17"
+  },
+  "cfr2142": {
+   "url": "https://www.ecfr.gov/current/title-8/section-214.2",
+   "label": {
+    "es": "eCFR: 8 CFR 214.2(h), trabajadores temporales H-2A y H-2B",
+    "en": "eCFR: 8 CFR 214.2(h), H-2A and H-2B temporary workers"
+   }
+  },
+  "cfr655122": {
+   "url": "https://www.ecfr.gov/current/title-20/section-655.122",
+   "label": {
+    "es": "eCFR: 20 CFR 655.122, contenido de la oferta de trabajo H-2A",
+    "en": "eCFR: 20 CFR 655.122, contents of H-2A job offers"
+   }
+  },
+  "cfr65520": {
+   "url": "https://www.ecfr.gov/current/title-20/section-655.20",
+   "label": {
+    "es": "eCFR: 20 CFR 655.20, obligaciones del empleador H-2B",
+    "en": "eCFR: 20 CFR 655.20, H-2B employer assurances and obligations"
+   }
+  },
+  "h2bcap": {
+   "url": "https://www.uscis.gov/working-in-the-united-states/temporary-workers/h-2b-non-agricultural-workers/cap-count-for-h-2b-nonimmigrants",
+   "label": {
+    "es": "USCIS: conteo del límite anual de visas H-2B",
+    "en": "USCIS: Cap Count for H-2B Nonimmigrants"
+   },
+   "published": "2026-09-11"
+  },
+  "cfr4233": {
+   "url": "https://www.ecfr.gov/current/title-22/section-42.33",
+   "label": {
+    "es": "eCFR: 22 CFR 42.33, inmigrantes de diversidad (lotería de visas)",
+    "en": "eCFR: 22 CFR 42.33, diversity immigrants (visa lottery)"
+   }
+  },
+  "cfr221": {
+   "url": "https://www.ecfr.gov/current/title-22/section-22.1",
+   "label": {
+    "es": "eCFR: 22 CFR 22.1, tabla de tarifas consulares (punto 33, lotería de visas)",
+    "en": "eCFR: 22 CFR 22.1, Schedule of Fees for Consular Services (item 33, Diversity Visa Lottery)"
+   }
+  },
+  "frDv": {
+   "url": "https://www.federalregister.gov/d/2026-04737",
+   "label": {
+    "es": "Federal Register: regla final que exige pasaporte válido para inscribirse en la lotería de visas",
+    "en": "Federal Register: final rule requiring a valid passport to enter the Diversity Visa lottery"
+   },
+   "published": "2026-03-11"
+  },
+  "ust": {
+   "url": "https://www.justice.gov/ust/means-testing",
+   "label": {
+    "es": "U.S. Trustee Program: prueba de medios (means testing) y datos de la Oficina del Censo",
+    "en": "U.S. Trustee Program: means testing and Census Bureau data"
+   },
+   "published": "2026-11-17"
+  },
+  "ustTabla": {
+   "url": "https://www.justice.gov/ust/eo/bapcpa/20261201/bci_data/median_income_table.htm",
+   "label": {
+    "es": "U.S. Trustee Program: ingreso familiar mediano por estado y tamaño de familia (casos desde el 1 de diciembre de 2026)",
+    "en": "U.S. Trustee Program: median family income by state and family size (cases filed on or after December 1, 2026)"
+   },
+   "published": "2026-11-17"
+  },
+  "uscourts": {
+   "url": "https://www.uscourts.gov/court-programs/fees/bankruptcy-court-miscellaneous-fee-schedule",
+   "label": {
+    "es": "Tribunales federales: tabla de tarifas varias de los tribunales de bancarrota",
+    "en": "U.S. Courts: Bankruptcy Court Miscellaneous Fee Schedule"
+   },
+   "published": "2023-12-01"
+  },
+  "usc1930": {
+   "url": "https://www.govinfo.gov/link/uscode/28/1930",
+   "label": {
+    "es": "Código de EE. UU.: 28 U.S.C. 1930, tarifas de bancarrota",
+    "en": "U.S. Code: 28 U.S.C. 1930, bankruptcy fees"
+   }
+  },
+  "usc707": {
+   "url": "https://www.govinfo.gov/link/uscode/11/707",
+   "label": {
+    "es": "Código de EE. UU.: 11 U.S.C. 707(b), presunción de abuso y prueba de medios",
+    "en": "U.S. Code: 11 U.S.C. 707(b), presumption of abuse and the means test"
+   }
+  },
+  "usc101": {
+   "url": "https://www.govinfo.gov/link/uscode/11/101",
+   "label": {
+    "es": "Código de EE. UU.: 11 U.S.C. 101(10A), ingreso mensual actual",
+    "en": "U.S. Code: 11 U.S.C. 101(10A), current monthly income"
+   }
+  }
+ },
+ "exemple": {
+  "_regle": "Un seul personnage d'exemple pour tout le site (MASTERFACTORY §9.3) : hypothèse d'exemple, pas une valeur légale.",
+  "description": {
+   "es": "Ejemplo: María, que vive en Houston (Texas) con sus dos hijos, llegó a Estados Unidos el 12 de enero de 2026 y USCIS recibió su solicitud de asilo el 2 de marzo de 2026",
+   "en": "Example: María, who lives in Houston, Texas, with her two children, arrived in the United States on January 12, 2026, and USCIS received her asylum application on March 2, 2026"
+  },
+  "valeurs": {
+   "llegada": "2026-01-12",
+   "i589": "2026-03-02",
+   "eadFin": "2027-03-15",
+   "presenta": "2026-11-26",
+   "hogar": 3,
+   "ingresoMes": 3600,
+   "semanasContrato": 30,
+   "horasDia": 8,
+   "diasSemana": 6,
+   "viaje": 450,
+   "mesesH2": 22,
+   "w7": "2026-11-26",
+   "visaU": "2026-03-10",
+   "h2aInicio": "2027-03-01",
+   "estado": "TX"
+  }
+ }
+}

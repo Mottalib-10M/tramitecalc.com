@@ -1,0 +1,26 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, AUTHOR_ROLE, CONTACT_EMAIL, LAST_UPDATED, REVIEW_CYCLE_MONTHS, SITE_NAMES, SITE_URL } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
+import { displayDate } from '../../lib/format';
+import { P } from '../../lib/engine/params';
+const lang = 'es';
+const leido = displayDate(P.retrieved_at, 'es-US');
+---
+<PageLayout title="Contacto de TramiteCalc: errores, método e inserción" description="Escriba al editor de TramiteCalc para avisar de una tarifa o una fecha que cambió, una regla mal resumida o una duda de método, o para insertar la calculadora." lang={lang} noindex={true} breadcrumbs={[{ label: 'Contacto' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Contacto</h1>
+    <p>Una sola dirección, leída cada semana: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. No somos USCIS ni abogados: las preguntas sobre su caso van a USCIS, a un abogado de inmigración o a un representante acreditado por el Departamento de Justicia.</p>
+    <h2>Avisar de un error</h2>
+    <p>Indique la cifra y la fuente oficial que cambió (página de USCIS, aviso del Federal Register, reglamento). No nos envíe su número A, recibos ni documentos: no los necesitamos. El procedimiento está en la <a href={route('editorial', lang)}>política editorial</a>.</p>
+    <h2>Lo que no podemos hacer</h2>
+    <p>No revisamos solicitudes, no decimos si usted califica y no recomendamos abogados ni preparadores.</p>
+    <h2>Insertar la calculadora</h2>
+    <p>Organizaciones comunitarias, clínicas legales, iglesias y medios locales pueden insertarla gratis: el código está en <a href={route('widget', lang)}>Insertar la calculadora</a>.</p>
+    <h2>Editor</h2>
+    <LegalIdentity lang={lang} />
+    <p>{AUTHOR_NAME} es responsable de los contenidos de {SITE_NAMES[lang]}; los datos completos están en el <a href={route('terms', lang)}>aviso legal</a>. Actualizado: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

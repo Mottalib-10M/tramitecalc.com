@@ -1,0 +1,27 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, AUTHOR_ROLE, CONTACT_EMAIL, LAST_UPDATED, REVIEW_CYCLE_MONTHS, SITE_NAMES, SITE_URL } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
+import { displayDate } from '../../lib/format';
+import { P } from '../../lib/engine/params';
+const lang = 'es';
+const leido = displayDate(P.retrieved_at, 'es-US');
+---
+<PageLayout title="Política editorial de TramiteCalc: fuentes y correcciones" description="De dónde salen las tarifas y los plazos de TramiteCalc, quién responde de ellos, cada cuánto se releen, cómo tratamos las propuestas de regla y los errores." lang={lang} noindex={true} breadcrumbs={[{ label: 'Política editorial' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Política editorial y correcciones</h1>
+    <p>Una tarifa equivocada hace que USCIS rechace la solicitud; una fecha equivocada puede costar un plazo. Aquí explicamos de dónde salen nuestras cifras y qué hacemos cuando una está mal.</p>
+    <h2>Responsabilidad</h2><p>{AUTHOR_NAME} responde de cada cifra y cada regla resumida en {SITE_NAMES[lang]}. Si algo no coincide con su fuente, escriba a <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <h2>Solo fuentes oficiales, leídas por nosotros</h2>
+    <p>Tarifas: formulario G-1055 de USCIS y avisos del Federal Register. Plazos: reglamentos federales en el eCFR. TPS y DACA: páginas de USCIS con su fecha de revisión. ITIN: IRS. Bancarrota: U.S. Trustee Program y tribunales federales. Ninguna cifra sale de un foro, un despacho u otra calculadora. Lo que no pudimos leer en la fuente no aparece en el sitio.</p>
+    <h2>Regla vigente, propuesta y litigio</h2><p>Solo calculamos con reglas en vigor. Una propuesta se presenta como propuesta. Cuando un tribunal ha suspendido o anulado una medida, damos la fecha de la decisión que cita la agencia y no adivinamos el desenlace.</p>
+    <h2>Sin recomendaciones ni comisiones</h2><p>No recomendamos abogados, preparadores ni servicios de pago, y nadie ha pagado por aparecer aquí.</p>
+    <h2>Pruebas antes de publicar</h2><p>Tarifas, plazos y umbrales están cubiertos por pruebas automáticas; una actualización que no las supera no se publica.</p>
+    <h2>Actualización</h2><p>Las cifras se releen cada octubre, con el nuevo año fiscal federal, en cada nueva edición del G-1055, y como mínimo cada {REVIEW_CYCLE_MONTHS} meses. La fecha de lectura figura en cada página.</p>
+    <h2>Cómo corregimos</h2>
+    <ol><li>Comprobación en la fuente oficial.</li><li>Corrección del archivo de parámetros y nueva prueba.</li><li>Nueva fecha en las páginas afectadas.</li></ol>
+    <p>Vea también el <a href={route('method', lang)}>método</a>. Actualizado: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

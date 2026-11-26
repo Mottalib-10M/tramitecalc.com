@@ -1,0 +1,20 @@
+{
+ "accent": "#0A3161",
+ "symbol": "TC",
+ "variants": [
+  {
+   "file": "og-es.png",
+   "title": "Trámites en EE. UU. 2026\ncosto y fechas, calculados",
+   "subtitle": "Permiso de trabajo · Asilo · TPS · Parole · Visa U · ITIN · Bancarrota",
+   "badge": "Tarifas USCIS vigentes desde el 16 de octubre de 2026",
+   "brand": "TramiteCalc"
+  },
+  {
+   "file": "og-en.png",
+   "title": "US filings 2026\ncost and dates worked out",
+   "subtitle": "Work permit · Asylum · TPS · Parole · U visa · ITIN · Bankruptcy",
+   "badge": "USCIS fees in force since October 16, 2026",
+   "brand": "TramiteCalc"
+  }
+ ]
+}

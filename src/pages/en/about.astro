@@ -1,0 +1,28 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, AUTHOR_ROLE, CONTACT_EMAIL, LAST_UPDATED, REVIEW_CYCLE_MONTHS, SITE_NAMES, SITE_URL } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
+import { displayDate } from '../../lib/format';
+import { P } from '../../lib/engine/params';
+const lang = 'en';
+const leido = displayDate(P.retrieved_at, 'en-US');
+---
+<PageLayout title="TramiteCalc: who publishes these filing calculators" description="Who runs TramiteCalc, where the USCIS fees and time limits come from (G-1055, Federal Register, eCFR, IRS), what we are not and how to report an error to us." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path: route('about', lang) }])]} breadcrumbs={[{ label: 'About' }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">About TramiteCalc</h1></header>
+  <div class="prose prose-slate max-w-none">
+    <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
+    <p>TramiteCalc is published by {AUTHOR_NAME}, an independent publisher based in France. The site answers two questions everyone asks before a filing in the United States: how much will I pay in total, and which dates are running against me.</p>
+    <h2>Why this site exists</h2>
+    <p>The USCIS fee schedule runs to dozens of pages of legal English, and since 2025 a second fee, under H.R. 1, is added to many requests and changes every October. Many articles still quote last year's amounts. Here every figure carries its source and date, and the calculator adds the parts up for you.</p>
+    <h2>Where the figures come from</h2>
+    <p>From USCIS Form G-1055, Federal Register notices, federal regulations (eCFR), the IRS, the U.S. Trustee Program and the federal courts. Everything was read on {leido} and the math is explained in the <a href={route('method', lang)}>method</a>. What we could not read on the official source is not published.</p>
+    <h2>What we are not</h2>
+    <p>{AUTHOR_NAME} is not USCIS or any government agency, not a law firm and not a “notario”. We file no applications and give no legal advice on any case. For your situation, consult an immigration attorney or a DOJ-accredited representative; many recognized organizations help for free or at low cost.</p>
+    <h2>Funding and data</h2><p>The site is free, with no sign-up. We take no commission and use no affiliate links. The calculation runs in your browser: we never receive your dates, country or income.</p>
+    <h2>Also in Spanish</h2><p>Every page exists in Spanish, the language most of our readers file in.</p>
+    <h2>Write to us</h2><p>Has a fee or a date changed? <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. See also the <a href={route('editorial', lang)}>editorial policy</a> and the <a href={route('terms', lang)}>legal notice</a>.</p>
+    <p class="text-sm text-navy-700">Values read on <time datetime={P.retrieved_at}>{leido}</time>.</p>
+  </div>
+</PageLayout>

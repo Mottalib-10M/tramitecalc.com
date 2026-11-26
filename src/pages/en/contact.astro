@@ -1,0 +1,26 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, AUTHOR_ROLE, CONTACT_EMAIL, LAST_UPDATED, REVIEW_CYCLE_MONTHS, SITE_NAMES, SITE_URL } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
+import { displayDate } from '../../lib/format';
+import { P } from '../../lib/engine/params';
+const lang = 'en';
+const leido = displayDate(P.retrieved_at, 'en-US');
+---
+<PageLayout title="Contact TramiteCalc: errors, method and embedding" description="Write to the publisher of TramiteCalc to report a fee or date that has changed, a rule we summed up badly or a question on method, or to embed the calculator." lang={lang} noindex={true} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Contact</h1>
+    <p>One address, read every week: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We are not USCIS or attorneys: questions about your case go to USCIS, an immigration attorney or a DOJ-accredited representative.</p>
+    <h2>Report an error</h2>
+    <p>Tell us the figure and the official source that changed (USCIS page, Federal Register notice, regulation). Do not send your A-number, receipts or documents: we do not need them. The process is in the <a href={route('editorial', lang)}>editorial policy</a>.</p>
+    <h2>What we cannot do</h2>
+    <p>We do not review applications, tell you whether you qualify, or recommend attorneys or preparers.</p>
+    <h2>Embed the calculator</h2>
+    <p>Community groups, legal clinics, churches and local media can embed it for free: the code is under <a href={route('widget', lang)}>Embed the calculator</a>.</p>
+    <h2>Publisher</h2>
+    <LegalIdentity lang={lang} />
+    <p>{AUTHOR_NAME} is responsible for the content of {SITE_NAMES[lang]}; full details are in the <a href={route('terms', lang)}>legal notice</a>. Updated: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

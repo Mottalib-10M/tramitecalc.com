@@ -1,0 +1,69 @@
+---
+/** Método y fuentes (page de confiance, §8.2) : comment chaque calcul est fait, valeurs lues dans params-2026.json. */
+import PageLayout from '../layouts/PageLayout.astro';
+import { route, type Locale } from '../i18n/routes';
+import { P } from '../lib/engine/params';
+import * as M from '../lib/engine/index';
+import { helpers } from '../lib/helpers';
+import { breadcrumbSchema, webPageSchema } from '../lib/seo';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const es = lang === 'es';
+const H = helpers(lang);
+const $ = H.usd, d = H.date;
+const f7 = P.fy['2027'].hr1, f6 = P.fy['2026'].hr1;
+const title = es ? 'TramiteCalc: método, cálculos y fuentes oficiales de 2026' : 'TramiteCalc: method, calculations and official sources 2026';
+const description = es ? 'Cómo calculamos tarifas de USCIS, plazos de asilo, permiso de trabajo, TPS, parole, visa U, ITIN, visas H-2 y bancarrota: regla, fuente y fecha de lectura.' : 'How we work out USCIS fees, asylum deadlines, work permits, TPS, parole, U visas, ITIN, H-2 visas and bankruptcy: the rule, the source and the date we read it.';
+const h1 = es ? 'Método y fuentes' : 'Method and sources';
+const path = route('method', lang);
+const sources = Object.values(P.sources);
+const ej = M.plazoAsilo(P.exemple.valeurs.llegada), rj = M.relojAsilo(P.exemple.valeurs.i589);
+---
+<PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: es ? 'Inicio' : 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
+  {es ? (
+  <div class="prose prose-slate max-w-none">
+    <p>Cada cifra de las calculadoras está en un solo archivo, <code>src/data/params-2026.json</code>, con su fuente oficial, leída el {d(P.retrieved_at)}. Ninguna página escribe una cifra a mano. Calculamos con las reglas en vigor; una propuesta de regla se nombra como propuesta y no entra en el cálculo. No predecimos cuánto tarda USCIS: solo mostramos los plazos que fija un reglamento.</p>
+    <h2>1. Tarifas de USCIS y de la ley H.R. 1</h2>
+    <p>Sumamos dos piezas: la tarifa de USCIS del formulario G-1055 (edición 11/19/26) y la tarifa adicional de la ley H.R. 1 (Pub. L. 119-21), que se ajusta por inflación cada año fiscal. Desde el {d(P.fy['2027'].desde)} rigen las del año fiscal 2027: primer permiso de trabajo por asilo, parole o TPS {$(f7.eadInicial)} (antes {$(f6.eadInicial)}), renovación por parole o TPS {$(f7.eadRenov)}, renovación por asilo {$(f7.eadRenovAsilo)}, solicitud de asilo {$(f7.i589)}, tarifa anual de asilo {$(f7.asiloAnual)} (antes {$(f6.asiloAnual)}), inscripción al TPS {$(f7.tps)} (antes {$(f6.tps)}) y parole {$(f7.parole)} (antes {$(f6.parole)}). El formulario I-765 cuesta {$(P.i765.papel)} en papel y {$(P.i765.linea)} en línea en la tarifa general. Las próximas cifras se publicarán hacia el 1 de octubre de 2027.</p>
+    <h2>2. Plazos de asilo y del permiso de trabajo</h2>
+    <p>El último día para pedir asilo es el aniversario de la última llegada; si cae en sábado, domingo o feriado federal, pasa al siguiente día hábil. Para una llegada el {d(P.exemple.valeurs.llegada)}, el último día es el {d(ej.limite)}. El permiso de trabajo por asilo se puede pedir {P.asilo.eadDias} días después de que USCIS recibe un asilo completo y no se emite antes de {P.asilo.eadMinDias} días: para un asilo recibido el {d(P.exemple.valeurs.i589)}, el {d(rj.presentar)} y el {d(rj.emitir)}. Calculamos los feriados federales con su regla de calendario. Las renovaciones presentadas desde el {d(P.ead.autoExtFin)} ya no tienen prórroga automática.</p>
+    <h2>3. TPS, parole y visa U</h2>
+    <p>El estado del TPS de cada país se copia de la página de USCIS, revisada el {d(P.tps.paginaFecha)}: si USCIS no publica una fecha, no la inventamos. El costo del parole suma el formulario I-131, la tarifa de parole y, si se pide, el primer permiso de trabajo. Para la visa U mostramos el máximo de {P.visaU.anios} años y la fecha de los {P.visaU.presenciaAnios} años de presencia; nunca una estimación de la lista de espera.</p>
+    <h2>4. ITIN, visas H-2 y lotería de visas</h2>
+    <p>ITIN: sumamos a la fecha de envío las {P.itin.semanas} semanas que publica el IRS, o de {P.itin.semanasLargoMin} a {P.itin.semanasLargoMax} en temporada de impuestos o desde otro país. H-2A: tres cuartas partes de las horas del contrato y reembolso del viaje a la mitad del contrato. H-2B: máximo de {P.h2.maxAnios} años y {P.h2.fueraDias} días fuera. Lotería de visas: solo los requisitos personales del reglamento y las tarifas de {$(P.dv.registro)} y {$(P.dv.visa)}; no publicamos la lista de países ni las fechas de inscripción porque no pudimos leerlas en el sitio del Departamento de Estado.</p>
+    <h2>5. Bancarrota</h2>
+    <p>Comparamos su ingreso mensual promedio multiplicado por doce con la mediana de su estado y tamaño de hogar, de la tabla del U.S. Trustee Program para casos presentados desde el {d(P.bancarrota.medianaDesde)}; por cada persona más allá de cuatro se suman {$(P.bancarrota.extraPorPersona)}. Es solo el primer filtro de la prueba de medios. Tarifas: {$(M.bancarrota('TX', 1, 0).cap7)} el capítulo 7 y {$(M.bancarrota('TX', 1, 0).cap13)} el capítulo 13.</p>
+    <h2>6. Lo que no somos</h2>
+    <ul>
+      <li>No somos USCIS, el IRS ni un tribunal, y no somos abogados ni notarios. En Estados Unidos un «notario» no es abogado y no puede dar asesoría migratoria.</li>
+      <li>No presentamos trámites ni cobramos comisiones. El cálculo se hace en su navegador: nada de lo que escribe se envía.</li>
+    </ul>
+    <h2>Fuentes</h2>
+    <ul>{sources.map((s) => <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.label.es}</a></li>)}</ul>
+    <p class="text-sm text-navy-700">Valores leídos el <time datetime={P.retrieved_at}>{d(P.retrieved_at)}</time>.</p>
+  </div>
+  ) : (
+  <div class="prose prose-slate max-w-none">
+    <p>Every figure in the calculators sits in one file, <code>src/data/params-2026.json</code>, with its official source, read on {d(P.retrieved_at)}. No page types a figure by hand. We calculate with the rules in force; a proposed rule is named as a proposal and stays out of the math. We do not predict how long USCIS takes: we only show time limits set by a regulation.</p>
+    <h2>1. USCIS fees and H.R. 1 fees</h2>
+    <p>We add two parts: the USCIS fee from Form G-1055 (edition 11/19/26) and the additional fee under H.R. 1 (Pub. L. 119-21), adjusted for inflation each fiscal year. Since {d(P.fy['2027'].desde)} the fiscal year 2027 amounts apply: first work permit for asylum, parole or TPS {$(f7.eadInicial)} (was {$(f6.eadInicial)}), renewal for parole or TPS {$(f7.eadRenov)}, renewal for asylum {$(f7.eadRenovAsilo)}, asylum application {$(f7.i589)}, annual asylum fee {$(f7.asiloAnual)} (was {$(f6.asiloAnual)}), TPS registration {$(f7.tps)} (was {$(f6.tps)}) and parole {$(f7.parole)} (was {$(f6.parole)}). Form I-765 costs {$(P.i765.papel)} on paper and {$(P.i765.linea)} online at the general fee. The next amounts are due around October 1, 2027.</p>
+    <h2>2. Asylum and work permit time limits</h2>
+    <p>The last day to file for asylum is the anniversary of the last arrival; if it falls on a Saturday, Sunday or federal holiday, it moves to the next business day. For an arrival on {d(P.exemple.valeurs.llegada)}, the last day is {d(ej.limite)}. The asylum work permit can be requested {P.asilo.eadDias} days after USCIS receives a complete asylum application and is not issued before {P.asilo.eadMinDias} days: for an application received on {d(P.exemple.valeurs.i589)}, that is {d(rj.presentar)} and {d(rj.emitir)}. Federal holidays are computed from their calendar rule. Renewals filed on or after {d(P.ead.autoExtFin)} no longer get an automatic extension.</p>
+    <h2>3. TPS, parole and the U visa</h2>
+    <p>Each country's TPS status is copied from the USCIS page, reviewed on {d(P.tps.paginaFecha)}: where USCIS publishes no date, we do not make one up. The parole cost adds Form I-131, the parole fee and, if requested, the first work permit. For the U visa we show the {P.visaU.anios}-year maximum and the date of {P.visaU.presenciaAnios} years of presence; never an estimate of the waiting list.</p>
+    <h2>4. ITIN, H-2 visas and the visa lottery</h2>
+    <p>ITIN: we add to the mailing date the {P.itin.semanas} weeks the IRS publishes, or {P.itin.semanasLargoMin} to {P.itin.semanasLargoMax} during tax season or from abroad. H-2A: three-fourths of the contract hours and travel reimbursed at the halfway point. H-2B: a {P.h2.maxAnios}-year maximum and {P.h2.fueraDias} days abroad. Visa lottery: only the personal requirements in the regulation and the fees of {$(P.dv.registro)} and {$(P.dv.visa)}; we do not publish the country list or registration dates because we could not read them on the State Department site.</p>
+    <h2>5. Bankruptcy</h2>
+    <p>We compare your average monthly income times twelve with the median for your state and household size, from the U.S. Trustee Program table for cases filed on or after {d(P.bancarrota.medianaDesde)}; {$(P.bancarrota.extraPorPersona)} is added for each person beyond four. This is only the first filter of the means test. Fees: {$(M.bancarrota('TX', 1, 0).cap7)} for chapter 7 and {$(M.bancarrota('TX', 1, 0).cap13)} for chapter 13.</p>
+    <h2>6. What we are not</h2>
+    <ul>
+      <li>Not USCIS, the IRS or a court, and not attorneys or notaries. In the United States a “notario” is not a lawyer and cannot give immigration advice.</li>
+      <li>We file nothing for you and take no commission. The calculation runs in your browser: nothing you type is sent.</li>
+    </ul>
+    <h2>Sources</h2>
+    <ul>{sources.map((s) => <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.label.en}</a></li>)}</ul>
+    <p class="text-sm text-navy-700">Values read on <time datetime={P.retrieved_at}>{d(P.retrieved_at)}</time>.</p>
+  </div>
+  )}
+</PageLayout>

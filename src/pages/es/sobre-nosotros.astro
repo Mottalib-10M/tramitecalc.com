@@ -1,0 +1,28 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, AUTHOR_ROLE, CONTACT_EMAIL, LAST_UPDATED, REVIEW_CYCLE_MONTHS, SITE_NAMES, SITE_URL } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
+import { displayDate } from '../../lib/format';
+import { P } from '../../lib/engine/params';
+const lang = 'es';
+const leido = displayDate(P.retrieved_at, 'es-US');
+---
+<PageLayout title="TramiteCalc: quién publica las calculadoras de trámites" description="Quién edita TramiteCalc, de dónde salen las tarifas de USCIS y los plazos (G-1055, Federal Register, eCFR, IRS), qué no somos y cómo avisarnos de un error." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Inicio', path: route('home', lang) }, { name: 'Quiénes somos', path: route('about', lang) }])]} breadcrumbs={[{ label: 'Quiénes somos' }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Sobre TramiteCalc</h1></header>
+  <div class="prose prose-slate max-w-none">
+    <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
+    <p>TramiteCalc lo edita {AUTHOR_NAME}, un editor independiente establecido en Francia. El sitio responde a dos preguntas que se hace toda persona antes de un trámite en Estados Unidos: cuánto voy a pagar en total y qué fechas corren en mi contra.</p>
+    <h2>Por qué existe este sitio</h2>
+    <p>La tabla de tarifas de USCIS tiene decenas de páginas en inglés jurídico, y desde 2025 una segunda tarifa, la de la ley H.R. 1, se suma a muchas solicitudes y cambia cada octubre. Muchos artículos siguen dando cifras del año anterior. Aquí cada cifra lleva su fuente y su fecha, y la calculadora suma las piezas por usted.</p>
+    <h2>De dónde salen las cifras</h2>
+    <p>Del formulario G-1055 de USCIS, de los avisos del Federal Register, de los reglamentos federales (eCFR), del IRS, del U.S. Trustee Program y de los tribunales federales. Todo se leyó el {leido} y el cálculo se explica en el <a href={route('method', lang)}>método</a>. Lo que no pudimos leer en la fuente oficial no se publica.</p>
+    <h2>Qué no somos</h2>
+    <p>{AUTHOR_NAME} no es USCIS ni ninguna agencia del gobierno, no es un despacho de abogados y no es un «notario». No presentamos solicitudes ni damos asesoría legal sobre ningún caso. Para su situación, consulte a un abogado de inmigración o a un representante acreditado por el Departamento de Justicia; muchas organizaciones reconocidas atienden gratis o a bajo costo.</p>
+    <h2>Financiación y datos</h2><p>El sitio es gratuito y sin registro. No cobramos comisiones ni usamos enlaces de afiliados. El cálculo se hace en su navegador: no recibimos sus fechas, su país ni sus ingresos.</p>
+    <h2>También en inglés</h2><p>Cada página existe en inglés, para familiares, patrocinadores y voluntarios que acompañan un trámite.</p>
+    <h2>Escríbanos</h2><p>¿Cambió una tarifa o una fecha? <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Vea también la <a href={route('editorial', lang)}>política editorial</a> y el <a href={route('terms', lang)}>aviso legal</a>.</p>
+    <p class="text-sm text-navy-700">Valores leídos el <time datetime={P.retrieved_at}>{leido}</time>.</p>
+  </div>
+</PageLayout>

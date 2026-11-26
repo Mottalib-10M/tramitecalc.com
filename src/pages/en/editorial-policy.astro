@@ -1,0 +1,27 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, AUTHOR_ROLE, CONTACT_EMAIL, LAST_UPDATED, REVIEW_CYCLE_MONTHS, SITE_NAMES, SITE_URL } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
+import { displayDate } from '../../lib/format';
+import { P } from '../../lib/engine/params';
+const lang = 'en';
+const leido = displayDate(P.retrieved_at, 'en-US');
+---
+<PageLayout title="TramiteCalc editorial policy: sources and corrections" description="Where TramiteCalc's fees and time limits come from, who answers for them, how often they are re-read, and how we treat proposed rules, litigation and errors." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Editorial policy and corrections</h1>
+    <p>A wrong fee gets a filing rejected by USCIS; a wrong date can cost a deadline. Here is where our figures come from and what we do when one is wrong.</p>
+    <h2>Responsibility</h2><p>{AUTHOR_NAME} answers for every figure and every rule summed up on {SITE_NAMES[lang]}. If something does not match its source, write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <h2>Official sources only, read by us</h2>
+    <p>Fees: USCIS Form G-1055 and Federal Register notices. Time limits: federal regulations in the eCFR. TPS and DACA: USCIS pages with their review date. ITIN: the IRS. Bankruptcy: the U.S. Trustee Program and the federal courts. No figure comes from a forum, a law firm or another calculator. What we could not read on the source does not appear on the site.</p>
+    <h2>Rule in force, proposal and litigation</h2><p>We calculate only with rules in force. A proposal is presented as a proposal. Where a court has stayed or vacated a measure, we give the date of the decision the agency cites and do not guess the outcome.</p>
+    <h2>No recommendations, no commission</h2><p>We recommend no attorneys, preparers or paid services, and nobody has paid to appear here.</p>
+    <h2>Tests before publishing</h2><p>Fees, time limits and thresholds are covered by automated tests; an update that fails them is not published.</p>
+    <h2>Updates</h2><p>Figures are re-read every October, with the new federal fiscal year, at each new G-1055 edition, and at least every {REVIEW_CYCLE_MONTHS} months. The date read is shown on every page.</p>
+    <h2>How we correct</h2>
+    <ol><li>Check against the official source.</li><li>Fix the parameter file and add a test.</li><li>New date on the pages concerned.</li></ol>
+    <p>See also the <a href={route('method', lang)}>method</a>. Updated: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>
