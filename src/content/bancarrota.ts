@@ -19,7 +19,7 @@ ${H.table(['Estado', '1 persona', '2 personas', '3 personas', '4 personas'], fil
 <p>Por cada persona más allá de cuatro se suman ${H.usd(b.extraPorPersona)}. La calculadora tiene la tabla de los cincuenta estados, el Distrito de Columbia y Puerto Rico.</p>
 <h2>Si su ingreso supera la mediana</h2>
 <p>No queda excluido del capítulo 7 de forma automática. El formulario oficial resta entonces gastos permitidos, con montos fijados por tablas nacionales y locales, y calcula lo que podría pagar en sesenta meses. Solo si ese resultado supera los umbrales de la ley se presume el abuso. Ese segundo paso tiene muchas líneas: es trabajo para un abogado o una oficina de ayuda legal.</p>
-<h2>Las tarifas para presentar</h2>
+<h2>Las tarifas para presentar la bancarrota</h2>
 ${H.table(['Concepto', 'Capítulo 7', 'Capítulo 13'], [['Tarifa de presentación fijada por ley', H.usd(b.cap7.ley), H.usd(b.cap13.ley)], ['Tarifa administrativa', H.usd(b.cap7.admin), H.usd(b.cap13.admin)], ['Recargo para el síndico', H.usd(b.cap7.sindico), H.usd(0)], ['Total', H.usd(r.cap7), H.usd(r.cap13)]], `Tarifas de los tribunales de bancarrota vigentes desde el ${H.date(b.tarifasDesde)}`, ['l', 'r', 'r'])}
 <p>La ${H.src('usc1930', 'ley de tarifas')} permite pagar a plazos y, en el capítulo 7, pedir al tribunal la exención si el ingreso del hogar es inferior al ${b.exencionPobreza * 100} % de la línea oficial de pobreza y no se puede pagar a plazos. Los honorarios del abogado van aparte y no los fija ninguna tabla.</p>
 <h2>Lo que esta página no decide</h2>
@@ -44,7 +44,7 @@ ${H.table(['State', '1 person', '2 people', '3 people', '4 people'], filas(H), `
 <p>For each person beyond four, add ${H.usd(b.extraPorPersona)}. The calculator holds the table for all fifty states, the District of Columbia and Puerto Rico.</p>
 <h2>If your income is above the median</h2>
 <p>You are not shut out of chapter 7 automatically. The official form then deducts allowed expenses, with amounts set by national and local tables, and works out what you could pay over sixty months. Only if that result passes the statutory thresholds is abuse presumed. That second step has many lines: it is work for an attorney or a legal aid office.</p>
-<h2>The filing fees</h2>
+<h2>Bankruptcy filing fees</h2>
 ${H.table(['Item', 'Chapter 7', 'Chapter 13'], [['Filing fee set by statute', H.usd(b.cap7.ley), H.usd(b.cap13.ley)], ['Administrative fee', H.usd(b.cap7.admin), H.usd(b.cap13.admin)], ['Trustee surcharge', H.usd(b.cap7.sindico), H.usd(0)], ['Total', H.usd(r.cap7), H.usd(r.cap13)]], `Bankruptcy court fees in effect since ${H.date(b.tarifasDesde)}`, ['l', 'r', 'r'])}
 <p>The ${H.src('usc1930', 'fee statute')} allows payment in installments and, under chapter 7, lets you ask the court for a waiver if household income is below ${b.exencionPobreza * 100}% of the official poverty line and you cannot pay in installments. Attorney fees are separate and no schedule sets them.</p>
 <h2>What this page does not decide</h2>

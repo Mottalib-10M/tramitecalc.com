@@ -9,14 +9,14 @@ export default defineGuide({
     slug: 'loteria-green-card', nav: 'Lotería de visas', card: 'Los requisitos personales de la lotería de visas y lo que cuesta de verdad.',
     title: 'Lotería green card (visas DV): requisitos y costo real',
     description: 'Lotería de visas (DV green card): compruebe si cumple los requisitos de estudios o experiencia y de pasaporte, cuánto cuesta inscribirse y cómo evitar fraudes.',
-    h1: 'Lotería de visas: ¿puede participar y qué necesita?',
-    intro: 'La lotería de visas de diversidad reparte residencias por sorteo, con requisitos fijados por reglamento. Responda tres preguntas y vea si cumple los personales.',
+    h1: 'Lotería green card: ¿puede participar y qué necesita?',
+    intro: 'La lotería green card, o lotería de visas de diversidad, reparte residencias por sorteo, con requisitos fijados por reglamento. Responda tres preguntas y vea si cumple los personales.',
     resume: (H) => { const { v } = d(H); return `<p>La lotería green card, cuyo nombre oficial es programa de visas de diversidad o DV, sortea cada año visas de inmigrante entre personas nacidas en países con poca inmigración hacia Estados Unidos. El reglamento federal pide dos cosas a cada participante. Primero, formación: haber terminado la educación secundaria o su equivalente, o tener ${v.expAnios} años de experiencia, dentro de los últimos ${v.enAnios}, en una ocupación que exige al menos ${v.expAnios} años de formación o experiencia. Segundo, desde la regla final de 2026, un pasaporte válido y sin vencer, cuyo número y cuya página de datos escaneada se incluyen en la inscripción. La inscripción cuesta ${H.usd(v.registro)} y se hace solo en el sitio del Departamento de Estado, durante un periodo de al menos ${v.periodoMinDias} días. Quien resulta seleccionado paga después ${H.usd(v.visa)} por la solicitud de visa. Solo se admite una inscripción por persona y por año.</p>`; },
     body: (H) => { const { v } = d(H); return `<h2>Estudios o experiencia: basta una de las dos</h2>
 <p>El ${H.src('cfr4233', 'reglamento 22 CFR 42.33')} exige educación secundaria completa o su equivalente. Quien no la tiene puede calificar por experiencia: ${v.expAnios} años, dentro de los ${v.enAnios} anteriores a la solicitud de la visa, en una ocupación que requiere al menos ${v.expAnios} años de formación o experiencia. Los cónsules deciden qué ocupaciones califican con la base de datos O*NET del Departamento de Trabajo. El requisito se comprueba con documentos antes de emitir la visa.</p>
 <h2>El pasaporte, obligatorio desde 2026</h2>
 <p>La ${H.src('frDv', 'regla final publicada el 11 de marzo de 2026')} exige indicar en la inscripción el número de un pasaporte válido y sin vencer, y adjuntar el escaneo de la página de datos y de firma. Las excepciones son limitadas. Si su pasaporte está vencido, renuévelo antes de que abra el periodo de inscripción.</p>
-<h2>Lo que cuesta de verdad</h2>
+<h2>Lo que cuesta de verdad la lotería green card</h2>
 ${H.table(['Pago', 'Cuándo', 'Monto'], [['Tarifa de inscripción', 'Al inscribirse en línea', H.usd(v.registro)], ['Tarifa de solicitud de visa DV', 'Solo si sale seleccionado, antes de la entrevista', H.usd(v.visa)]], 'Tabla de tarifas consulares, 22 CFR 22.1, punto 33', ['l', 'l', 'r'])}
 <p>A eso se suman el examen médico y los documentos, que no fijan estas tablas. Ser seleccionado no garantiza la visa: el reglamento dice que el derecho termina a la medianoche del último día del año fiscal del programa.</p>
 <h2>El país de nacimiento y las fechas</h2>
@@ -34,14 +34,14 @@ ${H.table(['Pago', 'Cuándo', 'Monto'], [['Tarifa de inscripción', 'Al inscribi
     slug: 'green-card-lottery-requirements', nav: 'Visa lottery', card: 'The personal requirements of the visa lottery and what it really costs.',
     title: 'Green card lottery (DV visas): requirements, real cost',
     description: 'Green card lottery (Diversity Visa): check whether you meet the education or work experience and passport requirements, what entering costs, how to spot fraud.',
-    h1: 'Visa lottery: can you enter and what do you need?',
+    h1: 'Green card lottery: can you enter and what do you need?',
     intro: 'The Diversity Visa lottery hands out green cards by random draw, under requirements set by regulation. Answer three questions and see if you meet the personal ones.',
     resume: (H) => { const { v } = d(H); return `<p>The green card lottery, officially the Diversity Visa or DV program, draws immigrant visas each year among people born in countries with low immigration to the United States. The federal regulation asks two things of every entrant. First, background: a completed high school education or its equivalent, or ${v.expAnios} years of work experience, within the last ${v.enAnios}, in an occupation requiring at least ${v.expAnios} years of training or experience. Second, since the 2026 final rule, a valid, unexpired passport, whose number and scanned biographic page go into the entry. Entering costs ${H.usd(v.registro)} and is done only on the State Department website, during a period of at least ${v.periodoMinDias} days. Anyone selected later pays ${H.usd(v.visa)} for the visa application. Only one entry per person per year is allowed.</p>`; },
     body: (H) => { const { v } = d(H); return `<h2>Education or experience: one is enough</h2>
 <p>${H.src('cfr4233', 'Regulation 22 CFR 42.33')} requires a completed high school education or its equivalent. Without it, you can qualify through experience: ${v.expAnios} years, within the ${v.enAnios} years before the visa application, in an occupation requiring at least ${v.expAnios} years of training or experience. Consular officers decide which occupations qualify using the Labor Department's O*NET database. The requirement is checked against documents before a visa is issued.</p>
 <h2>The passport, required since 2026</h2>
 <p>The ${H.src('frDv', 'final rule published on March 11, 2026')} requires the entry to give the number of a valid, unexpired passport and to attach a scan of its biographic and signature page. Exceptions are limited. If your passport has expired, renew it before the registration period opens.</p>
-<h2>What it really costs</h2>
+<h2>What the green card lottery really costs</h2>
 ${H.table(['Payment', 'When', 'Amount'], [['Registration fee', 'When you enter online', H.usd(v.registro)], ['DV visa application fee', 'Only if selected, before the interview', H.usd(v.visa)]], 'Schedule of Fees for Consular Services, 22 CFR 22.1, item 33', ['l', 'l', 'r'])}
 <p>On top come the medical exam and documents, which these schedules do not set. Being selected does not guarantee a visa: the regulation says the entitlement ends at midnight on the last day of the program's fiscal year.</p>
 <h2>Country of birth and dates</h2>

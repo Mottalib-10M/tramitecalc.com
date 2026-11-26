@@ -21,7 +21,7 @@ export default defineGuide({
 <h2>Renovar: ya no hay prórroga automática</h2>
 <p>Hasta el ${corte}, quien presentaba la renovación a tiempo conservaba el derecho a trabajar hasta ${e.autoExtDias} días más con la tarjeta vencida y el recibo. Una regla provisional eliminó esa prórroga para las renovaciones presentadas desde ese día, y la ${H.src('frEad', 'regla final del 14 de octubre de 2026')} la confirmó. Las renovaciones presentadas antes conservan su prórroga.</p>
 ${H.table(['Renovación presentada', 'Prórroga automática'], [[`Antes del ${corte}`, `Hasta ${e.autoExtDias} días`], [`Desde el ${corte}`, 'Ninguna']], 'Regla del 8 CFR 274a.13', ['l', 'l'])}
-<h2>Cuándo enviar la renovación</h2>
+<h2>Formulario I-765 de USCIS: cuándo enviar la renovación</h2>
 <p>La ${H.src('i765', 'página del formulario I-765')} dice que USCIS acepta la renovación hasta ${e.renovarDesdeDias} días antes del vencimiento y pide presentarla al menos ${e.renovarMinDias} días antes. Sin prórroga, cada día de retraso de USCIS después del vencimiento es un día sin trabajar: lo prudente es presentar al abrirse la ventana.</p>
 <h2>El caso del TPS</h2>
 <p>Los permisos por TPS siguen otra lógica: cuando el gobierno prorroga la designación de un país, el aviso del Federal Register puede prorrogar también las tarjetas. Vea el estado de su país en ${H.a('tps', 'la página del TPS')} y el costo en ${H.a('permiso-de-trabajo', 'la calculadora de tarifas')}.</p>`; },
@@ -45,7 +45,7 @@ ${H.table(['Renovación presentada', 'Prórroga automática'], [[`Antes del ${co
 <h2>Renewing: no more automatic extension</h2>
 <p>Until ${corte}, anyone who filed a timely renewal kept the right to work for up to ${e.autoExtDias} more days with the expired card and the receipt. An interim rule removed that extension for renewals filed from that day on, and the ${H.src('frEad', 'final rule of October 14, 2026')} confirmed it. Renewals filed earlier keep their extension.</p>
 ${H.table(['Renewal filed', 'Automatic extension'], [[`Before ${corte}`, `Up to ${e.autoExtDias} days`], [`On or after ${corte}`, 'None']], 'Rule in 8 CFR 274a.13', ['l', 'l'])}
-<h2>When to send the renewal</h2>
+<h2>Form I-765 dates for a renewal</h2>
 <p>The ${H.src('i765', 'Form I-765 page')} says USCIS accepts a renewal up to ${e.renovarDesdeDias} days before expiry and asks you to file at least ${e.renovarMinDias} days ahead. With no extension, every day USCIS takes past the expiry date is a day without work: the careful choice is to file when the window opens.</p>
 <h2>The TPS case</h2>
 <p>TPS permits follow a different logic: when the government extends a country's designation, the Federal Register notice may extend the cards as well. See your country's status on ${H.a('tps', 'the TPS page')} and the cost in ${H.a('permiso-de-trabajo', 'the fee calculator')}.</p>`; },

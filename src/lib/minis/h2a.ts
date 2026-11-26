@@ -10,8 +10,8 @@ export default (l: L): MiniSpec => ({
     { id: 'sem', label: T(l, 'Semanas del contrato', 'Weeks in the contract'), def: EX.semanasContrato, max: 52 },
     { id: 'dias', label: T(l, 'Días de trabajo por semana', 'Workdays per week'), def: EX.diasSemana, max: 7 },
     { id: 'horas', label: T(l, 'Horas por día en la oferta', 'Hours per day in the job order'), def: EX.horasDia, max: 16 },
-    { id: 'viaje', label: T(l, 'Lo que gastó en el viaje de ida', 'What you spent on the trip there'), def: EX.viaje, unit: '$', max: 20000, avance: true },
-    ...fechaCampos(l, 'in', T(l, 'en que empieza el trabajo', 'work starts'), EX.h2aInicio, [2025, 2028], { avance: true }),
+    { id: 'viaje', label: T(l, 'Lo que gastó en el viaje de ida', 'What you spent on the trip there'), def: EX.viaje, unit: '$', max: 20000 },
+    ...fechaCampos(l, 'in', T(l, 'en que empieza el trabajo', 'work starts'), EX.h2aInicio, [2024, 2029], { avance: true }),
   ],
   run: (v) => {
     const ini = isoDe(v, 'in'); if (!ini) return fechaMala(l);

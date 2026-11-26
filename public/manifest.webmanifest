@@ -1,7 +1,7 @@
 {
  "name": "TramiteCalc",
  "short_name": "TramiteCalc",
- "description": "Cuánto cuesta su trámite y qué fechas corren: permiso de trabajo, asilo, TPS, parole, visa U, ITIN, H-2A y H-2B, testamento y bancarrota. Con la fuente oficial.",
+ "description": "Cuánto cuesta su trámite y qué fechas corren: permiso de trabajo, asilo, TPS, parole, visa U, ITIN, H-2A y H-2B y bancarrota. Con la fuente oficial.",
  "start_url": "/es/",
  "display": "standalone",
  "background_color": "#ffffff",

@@ -6,8 +6,8 @@ export default (l: L): MiniSpec => ({
   title: T(l, 'Cuándo le responde el IRS sobre su ITIN', 'When the IRS answers on your ITIN'),
   cta: T(l, 'Ver todos los trámites', 'See all filings'),
   exemple: () => T(l, 'Ejemplo: formulario W-7 enviado el 26 de noviembre de 2026 desde Estados Unidos', 'Example: Form W-7 sent on November 26, 2026 from the United States'),
-  inputs: [...fechaCampos(l, 'en', T(l, 'en que envía el formulario W-7', 'you send Form W-7'), EX.w7, [2025, 2028]),
-    { id: 'ext', label: T(l, '¿Desde dónde lo envía?', 'Where do you send it from?'), def: 1, options: [{ value: '1', label: T(l, 'Desde Estados Unidos', 'From the United States') }, { value: '2', label: T(l, 'Desde otro país', 'From another country') }] }],
+  inputs: [...fechaCampos(l, 'en', T(l, 'en que envía el formulario W-7', 'you send Form W-7'), EX.w7, [2024, 2029]),
+    { id: 'ext', label: T(l, '¿Desde dónde lo envía?', 'Where do you send it from?'), def: 0, choisir: T(l, 'Elija desde dónde lo envía', 'Choose where you send it from'), options: [{ value: '1', label: T(l, 'Desde Estados Unidos', 'From the United States') }, { value: '2', label: T(l, 'Desde otro país', 'From another country') }] }],
   run: (v) => {
     const en = isoDe(v, 'en'); if (!en) return fechaMala(l);
     const r = itin(en, v.ext === 2), i = P.itin;

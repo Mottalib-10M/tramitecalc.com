@@ -44,7 +44,7 @@ ${H.table(['Example contract detail', 'Value'], [['Weeks', H.num(ex.semanasContr
 <p>If the employer did not advance transportation, it must pay you the reasonable cost of the trip and daily meals from your place of origin once you complete ${h.transporte * 100}% of the contract period. Keep tickets and receipts. The regulation also requires the employer to provide or pay for return transportation and meals for a worker who finishes the contract.</p>
 <h2>How long you can stay on H-2A</h2>
 <p>${H.src('cfr2142', 'Regulation 8 CFR 214.2(h)')} caps the total stay on H-2A or H-2B visas at ${h.maxAnios} years. After that you need ${h.fueraDias} days in a row outside the United States to start a new count. Work out what you have left on ${H.a('visa-h-2b', 'the H-2B visa page')}, which uses the same rule.</p>
-<h2>The H-2A minimum wage</h2>
+<h2>The H-2A visa minimum wage</h2>
 <p>The employer must pay at least the adverse effect wage rate for its state, which the Labor Department publishes and updates. We could not read the official state table while preparing this page, so we give no figures: ask the employer for the job order, which states the hourly wage, and compare it with the Labor Department table.</p>`; },
     faqs: (H) => { const { h } = d(H); return [
       { q: 'What if I get fewer hours than promised on an H-2A visa?', a: `At the end of the contract, the hours offered are compared with the ${h.garantia * 100}% guarantee. If the employer offered fewer, it must pay you the amount you would have earned working the guaranteed hours. Hours you chose not to work can be counted as offered. Write down each day the hours you worked and the hours you were offered.` },
