@@ -91,3 +91,90 @@ Lus à la construction par WebFetch (lecture par un modèle intermédiaire, cita
 7. Environnement : limite de 20 sous-agents atteinte (aucune lecture déléguée possible) ; `curl` vers les sources
    refusé par le classifieur ; WebFetch ne rend que des citations de 125 caractères et échoue sur travel.state.gov,
    dol.gov, uscode.house.gov, federalregister.gov (documents).
+
+---
+
+# Relecture avant la phase de test (2026-11-26, soir)
+
+Selon `BRIEF-RELECTURE.md`. Build 0 erreur (44 pages, check-snippets conforme) ; vitest **138 / 138** ; `check:statique`
+**rc = 0** (journal `reports/tramitecalc-statique-2026-11-26-relecture.log`, check-sources : 35 sources, 0 morte).
+Plan de test : `reports/PLAN-TEST.md`. Rien lancé dans un navigateur.
+
+## Confirmé sur la source officielle (relu le 2026-11-26)
+- **TPS** — uscis.gov/humanitarian/temporary-protected-status (« 10/20/2026 ») : El Salvador, Soudan, Ukraine sans date
+  (« will be made at the appropriate time », « retain protection ») ; Liban « automatically extended for 6 months, from
+  May 28, 2026, through Nov. 27, 2026 » ; terminaisons (Éthiopie 18.8.2026, Somalie 14.8, Soudan du Sud et Birmanie 7.8,
+  Yémen 20.7, Syrie et Haïti 27.7.2026, Honduras et Nicaragua 8.9.2025, Népal 5.8.2025, Venezuela 3.10 et 7.11.2025) ;
+  N.D. Cal. 31.12.2025, 9e circuit 9.2.2026 ; Cour suprême 25.6.2026 (« Mullin v. Doe ») ; définition du TPS.
+- **Liban** — page pays USCIS (« 05/29/2026 », « TPS Designated Through: Nov. 27, 2026 », 89 FR 93641 et 91 FR 32069) ;
+  Federal Register, API : document 2026-10704, 91 FR 32069, publié le 29.5.2026, prolongation automatique faute de
+  décision 60 jours avant l'échéance ; recherche API « Lebanon + Temporary Protected Status » : aucun avis postérieur ;
+  liste d'inspection publique vide (indisponible la nuit). **Aucune prolongation ni terminaison publiée au 26.11.2026.**
+- **28 U.S.C. 1930** — govinfo.gov/link/uscode/28/1930 (édition 2024 ; uscode.house.gov : 404) : (a)(1)(A) 245 $,
+  (a)(1)(B) 235 $, « may pay such fee in installments », (f)(1) « less than 150 percent of the income official poverty
+  line » et « unable to pay that fee in installments ». La mention « lu via Cornell LII » est levée.
+- **5 U.S.C. 6103(a)** — govinfo (édition 2025) : les 11 jours fériés correspondent à `feriadosFederales()`.
+- **8 CFR 208.4(a)(2)(ii), 208.7(a)** (copies locales eCFR) : dernière arrivée, report au jour ouvré, date de réception,
+  preuve d'envoi, 150 / 180 / 30 jours, retards du demandeur, demande de pièces.
+- **8 CFR 274a.13(d), (e)** (copie locale) : 540 jours, coupure au 30.10.2025 ; FR 2026-20955 (91 FR 65306, règle
+  finale, effet 14.10.2026) ; FR 2026-20187 (91 FR 62540, effet 16.10.2026) ; FR 2026-20185 (91 FR 62534, parole).
+- **uscis.gov/i-589** (« 11/19/2026 ») : frais annuel pour le « principal alien only », avis, « within 30 days »,
+  paiement en ligne (A-Number, Receipt Number), « USCIS cannot approve », pas de dispense, Ms. L. au 5.2.2026 (papier,
+  mention en première page, « does not concur »). **uscis.gov/i-765** (« 11/24/2026 ») : « up to 180 days », « at least
+  90 days » (recommandation). **i-821** (« 09/30/2026 »), **DACA** (« 01/24/2025 », 120 à 150 jours), **i-134a**
+  (« 01/28/2025 », pause sans date de fin), **cap H-2B** (« 09/11/2026 » : 66 000, 33 000 + 33 000, 4.9.2026, report
+  dans l'année seulement), **humanitarian_parole** (« 10/05/2026 » : « urgent humanitarian reasons or significant
+  public benefit », cas par cas).
+- **G-1055 édition 11/19/26** (copie locale) : I-765 par catégorie, I-821, I-131, I-918 / I-192 à 0 $, I-192 1 100 $,
+  frais de parole « each time you seek parole at a port of entry », notes Ms. L., IMMVI.
+- **22 CFR 42.33** et **22.1 point 33** (API eCFR au 20.11.2026), **8 CFR 245.24** (API eCFR), **8 CFR 214.14**,
+  **214.2(h)(5)(viii)**, **20 CFR 655.122**, **655.20** (copies locales) : tout ce que les pages affirment.
+- **IRS** : itin (28-Oct-2026), how-to-apply (27-Oct-2026 : 7 semaines, 9 à 11, 15 janvier au 30 avril), renew
+  (17-Nov-2026). **uscourts.gov**, barème du 1.12.2023 : 78 $ (chapitres 7, 12, 13) et 15 $ (chapitre 7).
+  **11 U.S.C. 707(b)(7), (b)(2)(A)(i)** et **101(10A)** (govinfo, édition 2024).
+
+## Corrigé selon la source
+1. **Liban** : page, accueil et outil datés (avis du 29.5.2026, relevé du 26.11.2026, « ne pas tenir pour en vigueur ni
+   pour terminé après le 27.11 sans lire l'avis ») ; l'outil n'affiche plus « Vigente » une fois la date passée
+   (`tpsFechaPasada`, testé) ; sources `frLb` et `tpsLb` ajoutées.
+2. **Ms. L. et permis de travail** : l'exemption ne vise que le permis (c)(11) des parolees et les frais d'asile et de
+   parole, pas le permis (c)(8) de l'asile (FAQ du permis de travail et repli de l'outil corrigés).
+3. **ITIN** : expiration « le 31 décembre qui suit la troisième année fiscale sans usage » (et non « de la troisième
+   année »), page, FAQ et outil.
+4. **Visa U** : « substantial physical or mental abuse » ; sur la liste d'attente, USCIS « may authorize employment »
+   (discrétionnaire), et non un droit au permis.
+5. **Faillite** : le revenu du conjoint compte pour le premier filtre sauf séparation (707(b)(7)), les prestations du
+   Social Security Act sont exclues (101(10A)) ; description du chapitre 7 (liquidation par un trustee).
+6. **I-765** : USCIS « recommande » 90 jours (et non « demande »). **TPS** : motifs de désignation complets.
+
+## Retiré
+- Parole : « l'édition en vigueur du G-1055 ne permet plus de demander le permis dans l'I-131 d'un re-parole » : phrase
+  introuvable dans la copie du G-1055 → retirée (reste : le permis se demande par un I-765 séparé, catégorie (c)(11)).
+
+## Non relu : marqué à l'écran
+- **Table du revenu médian** (justice.gov/ust, 52 lignes) : 403 à trois essais à la relecture. Chiffres gardés (lus
+  deux fois à la construction), la page et l'outil demandent de confirmer le chiffre sur la table officielle (lien).
+  DC 2 = 3 personnes et Vermont 3 = 4 personnes sont cohérents avec 707(b)(7) (« highest median… same number or fewer »).
+  **À relire à l'œil par un humain** ; le supplément de 11 100 $ aussi.
+
+## Défauts trouvés à la lecture du HTML et corrigés
+- Aviso legal : « artículo 10 de la Ley 34/2002 (LSSI-CE) » et « la Administración » (droit espagnol) sur un site
+  américain → remplacés. Méthode : chemin `src/data/params-2026.json` montré au lecteur → « archivo de datos ».
+- Accueil : « la tarjeta de la derecha » (faux au téléphone) ; USCIS expliqué dans le chapeau (accueil, TPS, permis) ;
+  H.R. 1 et « mediana » expliqués ; aide sous « Su categoría » (où lire le code) et sous le revenu (conjoint).
+- Dates et nombres en dur remplacés par les paramètres (16 octobre 2026, 27 octobre 2026, « cuatro países », 60 jours).
+- « 450 $ » en es-US : aucune occurrence dans le HTML produit (contournement en place) ; le défaut reste dans
+  `valeurAffichee` (trame).
+
+## Reste à relire par un humain
+- Liban le 28.11.2026 (uscis.gov + Federal Register) ; table du revenu médian ; loterie DV (pays, dates : travel.state.gov
+  403) ; AEWR par État ; frais I-129 ; convention « dernier jour = jour anniversaire » du délai d'asile (texte : « within
+  1 year of the date of arrival ») ; SERP et cannibalisation « permiso de trabajo » avec greencardwaits.com /es/
+  (aucun lien, check-portefeuille 0).
+
+## Défauts de factory nouveaux
+8. `scripts/gen-legal-pages.py` : la page légale `es` cite la LSSI-CE espagnole quel que soit le pays du site ; une
+   relance du script écrasera la correction faite à la main dans `src/pages/es/aviso-legal.astro`.
+9. `uscode.house.gov` (404), `ecfr.gov/current/…` (redirection « unblock ») et `justice.gov/ust/eo/…` (403) refusent
+   WebFetch ; l'API `ecfr.gov/api/versioner/v1/full/<date>/title-N.xml?part=&section=`, `govinfo.gov/link/uscode/…` et
+   `federalregister.gov/api/v1/documents/<n°>.json` passent : à écrire dans le brief de construction.

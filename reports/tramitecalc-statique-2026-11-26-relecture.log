@@ -1,0 +1,116 @@
+
+> tramitecalc.com@0.1.0 check:statique
+> python3 scripts/check-code.py . && npm run build && npx vitest run && node scripts/typo-nbsp.mjs dist --check && node scripts/check-legal.mjs && python3 scripts/check-seo.py . && python3 scripts/check-unique.py . && python3 scripts/check-trame.py . && python3 scripts/check-liens.py . && node scripts/check-sources.mjs . && python3 scripts/check-simulateurs.py . && python3 scripts/check-hreflang.py . && python3 scripts/check-anglais.py . && python3 scripts/check-portefeuille.py . && python3 scripts/check-cookies.py . && node scripts/check-droits.mjs . && node scripts/check-copie.mjs . && python3 scripts/check-regles.py . && python3 scripts/check-motcle.py .
+
+check-code : 0 défaut (barre en bas, formateurs, tests sur dist/)
+
+> tramitecalc.com@0.1.0 build
+> astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist
+
+21:06:35 [types] Generated 28ms
+21:06:35 [build] output: "static"
+21:06:35 [build] mode: "static"
+21:06:35 [build] directory: /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/tramitecalc.com/dist/
+21:06:35 [build] Collecting build info...
+21:06:35 [build] ✓ Completed in 47ms.
+21:06:35 [build] Building static entrypoints...
+21:06:37 [vite] ✓ built in 2.11s
+21:06:38 [vite] ✓ built in 767ms
+21:06:38 [build] Rearranging server assets...
+
+ generating static routes 
+21:06:38   ├─ /404.html (+13ms) 
+21:06:38   ├─ /embed/asylum-dates/index.html (+21ms) 
+21:06:38   ├─ /embed/fechas-de-asilo/index.html (+8ms) 
+21:06:38   ├─ /en/about/index.html (+6ms) 
+21:06:38   ├─ /en/contact/index.html (+5ms) 
+21:06:38   ├─ /en/cookies/index.html (+5ms) 
+21:06:38   ├─ /en/editorial-policy/index.html (+5ms) 
+21:06:38   ├─ /en/legal-notice/index.html (+4ms) 
+21:06:38   ├─ /en/method/index.html (+8ms) 
+21:06:38   ├─ /en/privacy/index.html (+4ms) 
+21:06:38   ├─ /en/widget/index.html (+3ms) 
+21:06:38   ├─ /en/work-permit-cost/index.html (+11ms) 
+21:06:38   ├─ /en/form-i-765-dates/index.html (+5ms) 
+21:06:38   ├─ /en/asylum-deadline-cost/index.html (+9ms) 
+21:06:38   ├─ /en/tps-status-by-country/index.html (+7ms) 
+21:06:38   ├─ /en/humanitarian-parole-cost/index.html (+4ms) 
+21:06:38   ├─ /en/u-visa-cost-length/index.html (+6ms) 
+21:06:38   ├─ /en/green-card-lottery-requirements/index.html (+4ms) 
+21:06:38   ├─ /en/how-to-get-an-itin/index.html (+5ms) 
+21:06:38   ├─ /en/h-2a-visa-worker-guarantees/index.html (+6ms) 
+21:06:38   ├─ /en/h-2b-visa-stay-limit/index.html (+5ms) 
+21:06:38   ├─ /en/bankruptcy-chapter-7-or-13/index.html (+6ms) 
+21:06:38   ├─ /en/index.html (+11ms) 
+21:06:38   ├─ /es/aviso-legal/index.html (+4ms) 
+21:06:38   ├─ /es/contacto/index.html (+3ms) 
+21:06:38   ├─ /es/cookies/index.html (+3ms) 
+21:06:38   ├─ /es/metodo/index.html (+4ms) 
+21:06:38   ├─ /es/politica-editorial/index.html (+4ms) 
+21:06:38   ├─ /es/privacidad/index.html (+3ms) 
+21:06:38   ├─ /es/sobre-nosotros/index.html (+3ms) 
+21:06:38   ├─ /es/widget/index.html (+5ms) 
+21:06:38   ├─ /es/permiso-de-trabajo/index.html (+5ms) 
+21:06:38   ├─ /es/formulario-i-765/index.html (+6ms) 
+21:06:38   ├─ /es/asilo-politico/index.html (+4ms) 
+21:06:38   ├─ /es/tps/index.html (+6ms) 
+21:06:38   ├─ /es/parole-humanitario/index.html (+4ms) 
+21:06:38   ├─ /es/visa-u/index.html (+6ms) 
+21:06:38   ├─ /es/loteria-green-card/index.html (+4ms) 
+21:06:38   ├─ /es/itin/index.html (+5ms) 
+21:06:38   ├─ /es/visa-h-2a/index.html (+5ms) 
+21:06:38   ├─ /es/visa-h-2b/index.html (+5ms) 
+21:06:38   ├─ /es/bancarrota/index.html (+4ms) 
+21:06:38   ├─ /es/index.html (+9ms) 
+21:06:38   ├─ /index.html (+6ms) 
+21:06:38 ✓ Completed in 307ms.
+
+21:06:38 [build] ✓ Completed in 3.24s.
+21:06:38 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+21:06:38 [build] 44 page(s) built in 3.32s
+21:06:38 [build] Complete!
+typo-nbsp: 8 espace(s) rendue(s) insécable(s) dans 3 page(s)
+check-snippets : 28 pages indexables, titres 50-60, descriptions 150-160, ordre des mots et unicite conformes
+
+ RUN  v4.1.12 /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/tramitecalc.com
+
+
+ Test Files  7 passed (7)
+      Tests  138 passed (138)
+   Start at  21:06:39
+   Duration  1.01s (transform 1.84s, setup 0ms, import 2.41s, tests 662ms, environment 1ms)
+
+typo-nbsp: 0 espace(s) à corriger dans 0 page(s)
+typo-nbsp: 0 décimale(s) avec un point dans une langue à virgule
+typo-nbsp: 0 pourcentage(s) écrit(s) mal placé(s) : « 20 % » là où la langue écrit « 20% », ou après le nombre en turc, qui écrit « %20 » (souvent dans un composant React : corriger la source)
+typo-nbsp: 0 mot(s) français sans accent ou avec un accent faux
+Identité légale complète, aucune mention provisoire.
+. : 28 pages indexables, 0 à corriger
+
+. : 28 pages comparées, 0 paire(s) trop proches, 0 question(s) recyclée(s)
+
+. : 43 pages, 0 à corriger, 0 question(s) de FAQ recyclée(s)
+. : 47 pages, 0 cible(s) morte(s), 0 lien(s) a corriger, 0 route(s) vide(s)
+check-sources: 35 source(s), 0 morte(s), 0 injoignable(s), 0 bloquée(s) aux robots
+. : 24 page(s) de contenu, 0 sans simulateur, 0 défaut(s) d'outil (doublon, citation)
+. : 28 pages, 28 avec hreflang, 0 à corriger
+. : 14 page(s) en langue locale, 0 sans version anglaise
+check-portefeuille : 0 paragraphe(s) copiés, 0 site(s) du portefeuille liés, 59 sites comparés.
+check-cookies : 0 défaut (45 pages, Clarity sur 0, GA4 sur 0, langues en, es)
+check-droits : 43 page(s) lues dans dist ; licences citées : aucune ; workflow planifié : non
+  (a) liens soumis à autorisation (citer l’organisme sans lien : titre, adresse en texte, date) : 0
+  (b) relais juridique présenté comme officiel (lien vers le texte officiel, ou « relais non officiel ») : 0
+  (c) copie web.archive.org présentée comme officielle (écrire « copie archivée du JJ/MM/AAAA ») : 0
+  (d) attribution de licence absente du pied de page : 0
+  (e) promesse de mise à jour sans workflow planifié (écrire « lu le JJ/MM/AAAA, mise à jour manuelle ») : 0
+check-droits : 0 défaut
+check-copie : sans objet (pas de data/textes-sources/*.txt)
+  trame        ok         site le plus proche : nordicestatecalc.com (build local) (59 % de blocs en commun)
+  chiffres     ok         date de mise à jour visible · 5 source(s) officielle(s) liée(s)
+  credibilite  ok         À propos lié · méthode liée
+  reseau       ok         liens vers : aucun site du portefeuille
+  publicite    ok         0 emplacement(s) publicitaire(s) sur l’accueil
+check-regles : 331 accueils comparés, 0 règle(s) KO ou à revoir
+check-motcle : 1/24 page(s) où le terme-clé du titre manque {'1er paragraphe': 1}
+  /en/tps-status-by-country/                    « TPS status by country today » absent de : 1er paragraphe
+      1er § : TPS changed for almost every country in 2025 and 2026. Choose your country and read what U

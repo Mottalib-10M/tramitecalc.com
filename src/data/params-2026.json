@@ -223,12 +223,14 @@
     "estado": "anterior"
    }
   ],
+  "lbAviso": "2026-05-29",
+  "lbRevisado": "2026-11-26",
   "venezuela2023": "2025-10-03",
   "venezuelaEad": "2026-10-02",
   "litigioVacatur": "2025-12-31",
   "litigioStay": "2026-02-09",
   "scotus": "2026-06-25",
-  "_src": "tps"
+  "_src": "tps, tpsLb, frLb"
  },
  "visaU": {
   "tope": 10000,
@@ -602,7 +604,7 @@
     51959
    ]
   },
-  "_src": "usc1930 (lu via Cornell LII : _extrait), uscourts, ust, ustTabla, usc707"
+  "_src": "usc1930 (relu sur govinfo.gov, édition 2024, le 2026-11-26), uscourts, ust, ustTabla (lue deux fois à la construction ; 403 à la relecture du 2026-11-26 : à confirmer à l'œil), usc707, usc101"
  },
  "sources": {
   "g1055": {
@@ -681,6 +683,22 @@
     "en": "USCIS: Temporary Protected Status, designated and terminated countries"
    },
    "published": "2026-10-20"
+  },
+  "frLb": {
+   "url": "https://www.federalregister.gov/d/2026-10704",
+   "label": {
+    "es": "Federal Register: prórroga automática de la designación del Líbano para el TPS (91 FR 32069)",
+    "en": "Federal Register: automatic extension of the designation of Lebanon for TPS (91 FR 32069)"
+   },
+   "published": "2026-05-29"
+  },
+  "tpsLb": {
+   "url": "https://www.uscis.gov/humanitarian/temporary-protected-status/temporary-protected-status-designated-country-lebanon",
+   "label": {
+    "es": "USCIS: TPS, país designado: Líbano",
+    "en": "USCIS: Temporary Protected Status Designated Country: Lebanon"
+   },
+   "published": "2026-05-29"
   },
   "i821": {
    "url": "https://www.uscis.gov/i-821",

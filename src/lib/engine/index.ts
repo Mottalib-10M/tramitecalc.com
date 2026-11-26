@@ -58,6 +58,8 @@ export function prorrogaEad(presentado: string, vence: string) {
 
 export type PaisTps = (typeof P.tps.paises)[number];
 export const tpsDe = (id: string): PaisTps | undefined => P.tps.paises.find((p) => p.id === id);
+/** TPS : la date de fin publiée d'une désignation en vigueur est passée (le statut n'est plus affirmé sans relecture). */
+export const tpsFechaPasada = (p: PaisTps, hoy: string) => p.estado === 'vigente' && 'fecha' in p && !!p.fecha && hoy > p.fecha;
 /** TPS : frais de l'I-821 (inscription initiale ou réinscription), biométrie comprise, hors permis de travail. */
 export function costoTps(inicial: boolean, fy: FY = FY_ACTUAL) {
   const form = inicial ? P.fy[fy].hr1.tps : P.i821.reinscripcion;

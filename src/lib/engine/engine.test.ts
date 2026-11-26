@@ -34,6 +34,7 @@ describe('permis de travail (G-1055 édition 11/19/26, FY 2027)', () => {
 });
 describe('TPS, parole, visa U, ITIN', () => {
   it('TPS', () => { expect(M.costoTps(true).total).toBe(550); expect(M.costoTps(false).total).toBe(30); expect(M.costoTps(true, '2026').total).toBe(540); expect(M.tpsDe('ve')?.estado).toBe('terminado'); expect(M.tpsDe('sv')?.estado).toBe('vigente'); });
+  it('TPS : date de fin publiée passée (Liban, 27.11.2026)', () => { const lb = M.tpsDe('lb')!; expect(M.tpsFechaPasada(lb, '2026-11-27')).toBe(false); expect(M.tpsFechaPasada(lb, '2026-11-28')).toBe(true); expect(M.tpsFechaPasada(M.tpsDe('sv')!, '2030-01-01')).toBe(false); });
   it('parole', () => { expect(M.costoParole(false, false).total).toBe(1680); expect(M.costoParole(true, true)).toEqual({ i131: 580, parole: 1050, ead: 1040, total: 2670 }); });
   it('visa U', () => { expect(M.visaU('2026-03-10')).toEqual({ fin: '2030-03-10', ajusteDesde: '2029-03-10' }); });
   it('ITIN', () => {

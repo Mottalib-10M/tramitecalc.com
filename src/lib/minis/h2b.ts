@@ -6,7 +6,7 @@ export default (l: L): MiniSpec => ({
   title: T(l, 'Cuánto tiempo le queda con visa H-2B', 'How much time you have left on an H-2B visa'),
   cta: T(l, 'Ver lo que debe pagar el patrón con H-2A', 'See what an H-2A employer owes'),
   exemple: (v) => T(l, `Ejemplo: ${v.meses} meses ya pasados en Estados Unidos con visas H-2`, `Example: ${v.meses} months already spent in the United States on H-2 visas`),
-  inputs: [{ id: 'meses', label: T(l, 'Meses seguidos que lleva con visas H-2A o H-2B', 'Months in a row you have held H-2A or H-2B status'), def: EX.mesesH2, max: 60, help: T(l, 'Si estuvo fuera 60 días seguidos o más, empiece la cuenta después.', 'If you were out for 60 days in a row or more, start counting after that.') }],
+  inputs: [{ id: 'meses', label: T(l, 'Meses seguidos que lleva con visas H-2A o H-2B', 'Months in a row you have held H-2A or H-2B status'), def: EX.mesesH2, max: 60, help: T(l, `Si estuvo fuera ${P.h2.fueraDias} días seguidos o más, empiece la cuenta después.`, `If you were out for ${P.h2.fueraDias} days in a row or more, start counting after that.`) }],
   run: (v) => {
     const r = h2Estancia(v.meses), h = P.h2;
     return {

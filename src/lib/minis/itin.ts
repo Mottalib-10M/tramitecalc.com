@@ -20,7 +20,7 @@ export default (l: L): MiniSpec => ({
         [T(l, 'Costo ante el IRS', 'Cost at the IRS'), T(l, 'Gratis en un centro del IRS', 'Free at an IRS center')],
       ],
       note: T(l, 'Es el plazo que anuncia el IRS, no una garantía. Los agentes autorizados (CAA) pueden cobrar.', 'This is the time frame the IRS announces, not a guarantee. Acceptance agents (CAAs) may charge.'),
-      details: T(l, `Un ITIN que no aparece en una declaración federal durante ${i.noUsoAnios} años fiscales seguidos vence el 31 de diciembre del tercer año. Se renueva con el mismo formulario W-7.`, `An ITIN not used on a federal return for ${i.noUsoAnios} tax years in a row expires on December 31 of the third year. You renew it with the same Form W-7.`),
+      details: T(l, `Un ITIN que no aparece en una declaración federal durante ${i.noUsoAnios} años fiscales seguidos vence el 31 de diciembre que sigue al tercer año fiscal sin uso. Se renueva con el mismo formulario W-7.`, `An ITIN not used on a federal return for ${i.noUsoAnios} tax years in a row expires on December 31 after the third tax year of non-use. You renew it with the same Form W-7.`),
       sources: leido(l, T(l, 'Páginas del IRS sobre el ITIN, cómo solicitarlo y cómo renovarlo', 'IRS pages on the ITIN, how to apply and how to renew')),
     };
   },

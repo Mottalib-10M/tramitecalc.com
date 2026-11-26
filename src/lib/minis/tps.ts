@@ -1,4 +1,4 @@
-import { tpsDe, costoTps, costoEad, P } from '../engine';
+import { tpsDe, costoTps, costoEad, tpsFechaPasada, P } from '../engine';
 import { T, usd, fecha, aviso, leido, type L } from './_kit';
 import type { MiniSpec } from '../mini-types';
 /** TPS : statut du pays tel que USCIS le publie, date, et frais d'inscription. */
@@ -11,13 +11,15 @@ export default (l: L): MiniSpec => ({
     const ini = costoTps(true), re = costoTps(false), ead = costoEad('tps', false, true);
     const nota: Record<string, string> = {
       sinFecha: T(l, 'USCIS anunciará su decisión «en el momento oportuno»; mientras tanto, quienes ya tienen TPS conservan la protección.', 'USCIS will announce its decision “at the appropriate time”; until then, people who already hold TPS keep their protection.'),
-      prorroga: T(l, `Designación prorrogada automáticamente hasta el ${fecha(p.fecha ?? '', l)}. Después de esa fecha, relea la página de USCIS.`, `Designation automatically extended through ${fecha(p.fecha ?? '', l)}. After that date, check the USCIS page again.`),
+      prorroga: T(l, `Designación prorrogada automáticamente hasta el ${fecha(p.fecha ?? '', l)}. El ${fecha(t.lbRevisado, l)} no había ningún aviso nuevo publicado: después de esa fecha, lea la página de USCIS antes de actuar.`, `Designation automatically extended through ${fecha(p.fecha ?? '', l)}. On ${fecha(t.lbRevisado, l)} no new notice had been published: after that date, read the USCIS page before you act.`),
       litigio: T(l, `Un juez federal anuló la terminación el ${fecha(t.litigioVacatur, l)}, pero la corte de apelaciones suspendió esa orden el ${fecha(t.litigioStay, l)}: la terminación sigue en efecto.`, `A federal judge vacated the termination on ${fecha(t.litigioVacatur, l)}, but the appeals court stayed that order on ${fecha(t.litigioStay, l)}: the termination remains in effect.`),
       scotus: T(l, `USCIS cita la decisión de la Corte Suprema del ${fecha(t.scotus, l)} sobre las terminaciones de TPS.`, `USCIS cites the Supreme Court decision of ${fecha(t.scotus, l)} on TPS terminations.`),
       venezuela: T(l, `La designación de 2023 terminó el ${fecha(t.venezuela2023, l)}; la de 2021, el ${fecha(p.fecha ?? '', l)}.`, `The 2023 designation ended on ${fecha(t.venezuela2023, l)}; the 2021 designation on ${fecha(p.fecha ?? '', l)}.`),
     };
-    const vigente = p.estado === 'vigente';
-    const estado = vigente ? T(l, 'Vigente', 'In effect') : p.estado === 'terminado' ? T(l, `Terminado el ${fecha(p.fecha ?? '', l)}`, `Terminated on ${fecha(p.fecha ?? '', l)}`) : T(l, 'Designación anterior, ya terminada', 'Earlier designation, now ended');
+    // Jour du lecteur (le calcul tourne dans son navigateur) : une date de fin publiée et passée n'est plus affichée comme « en vigueur ».
+    const pasada = tpsFechaPasada(p, new Date().toISOString().slice(0, 10));
+    const vigente = p.estado === 'vigente' && !pasada;
+    const estado = pasada ? T(l, 'Fecha publicada ya pasada: verifique en USCIS', 'Published end date has passed: check USCIS') : vigente ? T(l, 'Vigente', 'In effect') : p.estado === 'terminado' ? T(l, `Terminado el ${fecha(p.fecha ?? '', l)}`, `Terminated on ${fecha(p.fecha ?? '', l)}`) : T(l, 'Designación anterior, ya terminada', 'Earlier designation, now ended');
     return {
       head: [T(l, `TPS de ${p.es}, según USCIS`, `TPS for ${p.en}, per USCIS`), estado],
       alert: p.nota ? nota[p.nota] : undefined,
@@ -25,7 +27,7 @@ export default (l: L): MiniSpec => ({
         [T(l, 'Primera inscripción (I-821 y datos biométricos)', 'First registration (I-821 and biometrics)'), usd(ini.total, l)],
         [T(l, 'Reinscripción (I-821 y datos biométricos)', 'Re-registration (I-821 and biometrics)'), usd(re.total, l)],
         [T(l, 'Primer permiso de trabajo, en línea (opcional)', 'First work permit, online (optional)'), usd(ead.total, l)],
-      ] : [[T(l, 'Protección por TPS', 'TPS protection'), T(l, 'La designación ya no está vigente', 'The designation is no longer in effect')]],
+      ] : [[T(l, 'Protección por TPS', 'TPS protection'), pasada ? T(l, 'Sin confirmar después de esa fecha', 'Not confirmed after that date') : T(l, 'La designación ya no está vigente', 'The designation is no longer in effect')]],
       note: aviso(l),
       sources: leido(l, T(l, `Página de USCIS sobre el TPS, revisada el ${fecha(t.paginaFecha, l)}; formulario G-1055, edición 11/19/26`, `USCIS TPS page, reviewed on ${fecha(t.paginaFecha, l)}; Form G-1055, edition 11/19/26`)),
     };
