@@ -148,4 +148,5 @@ main .prose h2 { padding-bottom: .3rem; border-bottom: 3px solid #B31942; }
 main section#faq { background: #EEF3FA; box-shadow: 0 0 0 100vmax #EEF3FA; clip-path: inset(0 -100vmax); padding: 1.5rem 0; }
 body > footer, footer.mt-16 { background: #071E3D; border-color: #071E3D; }
 footer.mt-16 :is(p, a, h2, h3, summary, span, li, time) { color: #eef2f7; }
+footer.mt-16 .bg-green-50 { color: #15803d; } /* pastille claire : le texte clair du pied y tombait à 1,07:1 */
 footer.mt-16 .border-navy-200 { border-color: #2a4468; }
