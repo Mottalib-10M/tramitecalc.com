@@ -224,7 +224,7 @@
    }
   ],
   "lbAviso": "2026-05-29",
-  "lbRevisado": "2026-11-26",
+  "lbRevisado": "2026-11-27",
   "venezuela2023": "2025-10-03",
   "venezuelaEad": "2026-10-02",
   "litigioVacatur": "2025-12-31",
@@ -604,7 +604,9 @@
     51959
    ]
   },
-  "_src": "usc1930 (relu sur govinfo.gov, édition 2024, le 2026-11-26), uscourts, ust, ustTabla (lue deux fois à la construction ; 403 à la relecture du 2026-11-26 : à confirmer à l'œil), usc707, usc101"
+  "_src": "usc1930 (relu sur govinfo.gov, édition 2024, le 2026-11-26), uscourts, ust, ustTabla (lue deux fois à la construction ; 403 à la relecture du 2026-11-26 : à confirmer à l'œil), usc707, usc101",
+  "consejeriaDias": 180,
+  "_srcCursos": "usc109 (11 U.S.C. 109(h)(1) : briefing dans les 180 jours avant le dépôt) ; usc727 (727(a)(11) : cours de gestion financière après le dépôt, sinon pas de discharge au chapitre 7). Lus le 2026-11-27 sur govinfo (PDF)."
  },
  "sources": {
   "g1055": {
@@ -856,6 +858,20 @@
    "label": {
     "es": "Código de EE. UU.: 11 U.S.C. 101(10A), ingreso mensual actual",
     "en": "U.S. Code: 11 U.S.C. 101(10A), current monthly income"
+   }
+  },
+  "usc109": {
+   "url": "https://www.govinfo.gov/link/uscode/11/109",
+   "label": {
+    "es": "Código de EE. UU.: 11 U.S.C. 109(h), asesoría de crédito antes de presentar",
+    "en": "U.S. Code: 11 U.S.C. 109(h), credit counseling before filing"
+   }
+  },
+  "usc727": {
+   "url": "https://www.govinfo.gov/link/uscode/11/727",
+   "label": {
+    "es": "Código de EE. UU.: 11 U.S.C. 727(a)(11), curso de finanzas personales",
+    "en": "U.S. Code: 11 U.S.C. 727(a)(11), personal financial management course"
    }
   }
  },

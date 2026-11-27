@@ -5,6 +5,7 @@ import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Lo que el patrón le debe con visa H-2A', 'What the employer owes you on an H-2A visa'),
   cta: T(l, 'Ver cuánto tiempo puede quedarse con H-2', 'See how long you can stay on H-2'),
+  ensuite: { texte: T(l, 'A la mitad del contrato, pida al patrón el reembolso de su viaje de ida.', 'At the contract halfway point, ask the employer to reimburse your trip there.') },
   exemple: (v) => T(l, `Ejemplo: contrato de ${v.sem} semanas, ${v.dias} días por semana, ${v.horas} horas por día`, `Example: a ${v.sem}-week contract, ${v.dias} days a week, ${v.horas} hours a day`),
   inputs: [
     { id: 'sem', label: T(l, 'Semanas del contrato', 'Weeks in the contract'), def: EX.semanasContrato, max: 52 },
@@ -24,6 +25,7 @@ export default (l: L): MiniSpec => ({
         [T(l, 'Viaje de ida a reembolsar', 'Trip there to be reimbursed'), usd(v.viaje, l)],
         [T(l, 'Fin del contrato', 'End of the contract'), fecha(r.fin, l)],
       ],
+      ensuite: { texte: T(l, `Desde el ${fecha(r.mitad, l)}, pida al patrón el reembolso de su viaje de ida.`, `From ${fecha(r.mitad, l)}, ask the employer to reimburse your trip there.`) },
       note: aviso(l),
       details: T(l, `La garantía es de tres cuartas partes de los días de trabajo del contrato, sin contar su día de descanso semanal ni los feriados federales: aquí se cuentan los días por semana que usted indica. Si le ofrecen menos horas, el patrón paga la diferencia. No se cuentan las horas que usted rechazó. El costo razonable del viaje y la comida de camino se reembolsa al completar el ${P.h2.transporte * 100} % del contrato.`, `The guarantee is three-fourths of the contract's workdays, not counting your weekly day of rest or federal holidays: here we count the days per week you enter. If fewer hours are offered, the employer pays the difference. Hours you turned down do not count. The reasonable cost of the trip and meals on the way is reimbursed once you complete ${P.h2.transporte * 100}% of the contract.`),
       sources: leido(l, T(l, 'Reglamento 20 CFR 655.122(h) e (i)', 'Regulation 20 CFR 655.122(h) and (i)')),

@@ -5,6 +5,7 @@ import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'El TPS de su país, hoy', 'TPS for your country, today'),
   cta: T(l, 'Calcular el permiso de trabajo por TPS', 'Work out the TPS work permit fee'),
+  ensuite: { texte: T(l, 'Lea en la página de USCIS de su país quién puede inscribirse y en qué plazo.', 'Read on the USCIS page for your country who can register and by when.'), lien: [T(l, 'TPS en USCIS →', 'TPS at USCIS →'), P.sources.tps.url] },
   inputs: [{ id: 'pais', label: T(l, 'País', 'Country'), def: 0, choisir: T(l, 'Elija su país', 'Choose your country'), rapides: ['5', '6', '1', '9'], options: P.tps.paises.map((p, i) => ({ value: String(i + 1), label: p[l] })) }],
   run: (v) => {
     const p = tpsDe(P.tps.paises[v.pais - 1]?.id ?? '')!; const t = P.tps;
@@ -21,7 +22,11 @@ export default (l: L): MiniSpec => ({
     const vigente = p.estado === 'vigente' && !pasada;
     const estado = pasada ? T(l, 'Fecha publicada ya pasada: verifique en USCIS', 'Published end date has passed: check USCIS') : vigente ? T(l, 'Vigente', 'In effect') : p.estado === 'terminado' ? T(l, `Terminado el ${fecha(p.fecha ?? '', l)}`, `Terminated on ${fecha(p.fecha ?? '', l)}`) : T(l, 'Designación anterior, ya terminada', 'Earlier designation, now ended');
     return {
-      head: [T(l, `TPS de ${p.es}, según USCIS`, `TPS for ${p.en}, per USCIS`), estado],
+      reponse: estado,
+      head: [T(l, `TPS de ${p.es}, fecha publicada por USCIS`, `TPS for ${p.en}, date published by USCIS`), p.fecha ? fecha(p.fecha, l) : T(l, 'sin fecha publicada', 'no date published')],
+      ensuite: pasada ? { texte: T(l, 'Lea la página de USCIS de su país antes de actuar: la fecha publicada ya pasó.', 'Read the USCIS page for your country before you act: the published date has passed.'), lien: [T(l, 'TPS del Líbano en USCIS →', 'TPS for Lebanon at USCIS →'), P.sources.tpsLb.url] }
+        : vigente ? { texte: T(l, 'Vigente no quiere decir que usted califique: lea en la página de USCIS de su país quién puede inscribirse y en qué plazo.', 'In effect does not mean you qualify: read on the USCIS page for your country who can register and by when.'), lien: [T(l, 'TPS en USCIS →', 'TPS at USCIS →'), P.sources.tps.url] }
+        : { texte: T(l, 'Para su caso, consulte a un abogado o a un representante acreditado por el Departamento de Justicia.', 'For your case, see an attorney or a DOJ-accredited representative.') },
       alert: p.nota ? nota[p.nota] : undefined,
       rows: vigente ? [
         [T(l, 'Primera inscripción (I-821 y datos biométricos)', 'First registration (I-821 and biometrics)'), usd(ini.total, l)],

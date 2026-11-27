@@ -178,3 +178,17 @@ Plan de test : `reports/PLAN-TEST.md`. Rien lancé dans un navigateur.
 9. `uscode.house.gov` (404), `ecfr.gov/current/…` (redirection « unblock ») et `justice.gov/ust/eo/…` (403) refusent
    WebFetch ; l'API `ecfr.gov/api/versioner/v1/full/<date>/title-N.xml?part=&section=`, `govinfo.gov/link/uscode/…` et
    `federalregister.gov/api/v1/documents/<n°>.json` passent : à écrire dans le brief de construction.
+
+## Phase de test (tour 01, repris le 2026-11-27 après coupure) : NON VALIDÉ
+- Reprise : rien à refaire. Correctif C porté et commité (c57022b, 33fb92a), arbre propre ; passage-02 du
+  `check-puis-captures.sh` sorti à 0 le 27/11 à 00:35 sur 33fb92a, avec `captures.mjs` corrigé (a9fa674, 23:24) ;
+  97 captures relues (écrans « -1 » et résultats des 3 cas conformes au PLAN-TEST). `decoupe.py` relancé (sans effet),
+  3 testeurs neufs (opus), `version.txt` = 33fb92a.
+- Notes (Clarté / Facilité / Utilité) : Rosa 8/8/8 ; Kevin 8/8/5 ; Don Ernesto 6/7/6. Moyennes 7,3 / 7,7 / 6,3.
+  `check-test-naif.py` : 2 défauts (Utilité 5 de Kevin, moyenne Utilité 6,3). Aucune correction après le tour (consigne).
+- Reproches principaux : (1) DACA : « Total… I-765 $470 » pris pour le prix complet, l'I-821D n'est pas signalé ;
+  (2) faillite : « pasa el primer filtro » ne répond pas à « ¿puedo? », et 338 $ pris pour le coût total ;
+  (3) texte d'exemple (María, Texas) laissé sous le résultat du lecteur, et « Total pagado hasta hoy » alors que rien
+  n'est payé. Détail : `reports/test-naif-2026-11-26-tour01/synthese.md`.
+- Défaut de factory vu : le texte de la page garde l'exemple figé sous le résultat calculé (trame, toutes les pages à
+  outil) ; la phrase de mémoire locale (« Olvidarla ») arrive sous le résultat, après la saisie.

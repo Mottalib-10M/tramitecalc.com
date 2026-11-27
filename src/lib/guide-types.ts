@@ -26,6 +26,9 @@ export interface PageText {
   intro: string | ((h: Helpers) => string);
   /** Bloc citable : UN paragraphe d'au moins 120 mots (§21). */
   resume: (h: Helpers) => string;
+  /** Exemple chiffré de la page, sorti du résumé (testeurs du 26/11 : « l'exemple de María reste sous mon résultat ») :
+   *  [titre, texte HTML], rendu dans <Exemple>, replié dès la première saisie dans l'outil. */
+  exemple?: (h: Helpers) => [string, string];
   faqs: (h: Helpers) => FAQ[];
   body: (h: Helpers) => string;
 }

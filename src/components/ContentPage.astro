@@ -4,6 +4,7 @@
 import PageLayout from '../layouts/PageLayout.astro';
 import MiniSim from './calc/MiniSim';
 import Clamp from './Clamp.astro';
+import Exemple from './Exemple.astro';
 import { route, ROUTES, type Locale } from '../i18n/routes';
 import { label } from '../i18n/nav';
 import { t } from '../i18n/ui';
@@ -22,6 +23,7 @@ const path = route(page.id, lang);
 const H = helpers(lang);
 const plano = (s: string) => s.replace(/<[^>]+>/g, '');
 const resume = plano(x.resume(H));
+const ej = x.exemple?.(H);
 const faqs = x.faqs(H).map((f) => ({ ...f, q: plano(f.q), a: plano(f.a) }));
 const jsonLd = [articleSchema({ title: x.h1, description: x.description, path, lang }), webPageSchema({ name: x.h1, description: x.description, path, lang }), breadcrumbSchema([{ name: ui.breadcrumbHome, path: route('home', lang) }, { name: x.nav, path }]), webApplicationSchema({ name: x.h1, description: x.description, path, lang }), faqSchema(faqs, lang)];
 const related = page.related.filter((id) => ROUTES.some((r) => r.id === id)).map((id) => ({ href: route(id, lang), name: label(id, lang), description: pageById(id)?.[lang].card ?? '' }));
@@ -39,7 +41,8 @@ const suite = page.related.find((id) => id !== page.id && ROUTES.some((r) => r.i
       <div id="outil" data-outil class="scroll-mt-24"><MiniSim client:load kind={page.mini} lang={lang} idPrefix="outil" href={suite ? route(suite, lang) : undefined} /></div>
     </div>
     <Clamp text={resume} lang={lang} id={`clamp-${page.id}`} sentences={2} class="mb-3 mt-6" />
-    <p class="mb-8 text-sm text-navy-700" data-chrome>{es ? 'Sitio publicado por' : 'Site published by'} <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a>{es ? ', independiente: no somos USCIS ni abogados, y no cobramos comisiones.' : ', independent: not USCIS, not attorneys, no commission.'} · <a href={route('editorial', lang)} class="underline hover:text-navy-900">{ui.editorialPolicy}</a> · <a href={route('method', lang)} class="underline hover:text-navy-900">{label('method', lang)}</a></p>
+    {ej && <Exemple lang={lang} titre={ej[0]} kind={page.mini}><Fragment set:html={ej[1]} /></Exemple>}
+    <p class="mb-8 text-sm text-navy-700" data-chrome>{es ? 'Sitio publicado por' : 'Site published by'} <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a>{page.id === 'bancarrota' ? (es ? ', independiente: no somos un tribunal ni abogados, y no cobramos comisiones.' : ', independent: not a court, not attorneys, no commission.') : page.id === 'itin' ? (es ? ', independiente: no somos el IRS ni abogados, y no cobramos comisiones.' : ', independent: not the IRS, not attorneys, no commission.') : (es ? ', independiente: no somos USCIS ni abogados, y no cobramos comisiones.' : ', independent: not USCIS, not attorneys, no commission.')} · <a href={route('editorial', lang)} class="underline hover:text-navy-900">{ui.editorialPolicy}</a> · <a href={route('method', lang)} class="underline hover:text-navy-900">{label('method', lang)}</a></p>
   </article>
   <Fragment slot="fond"><Fragment set:html={x.body(H)} /></Fragment>
 </PageLayout>
