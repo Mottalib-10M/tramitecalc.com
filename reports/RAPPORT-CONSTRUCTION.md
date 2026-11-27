@@ -192,3 +192,32 @@ Plan de test : `reports/PLAN-TEST.md`. Rien lancé dans un navigateur.
   n'est payé. Détail : `reports/test-naif-2026-11-26-tour01/synthese.md`.
 - Défaut de factory vu : le texte de la page garde l'exemple figé sous le résultat calculé (trame, toutes les pages à
   outil) ; la phrase de mémoire locale (« Olvidarla ») arrive sous le résultat, après la saisie.
+
+## Portage du correctif D (2026-11-27) et tour 02
+- Fusion trois voies des 24 fichiers de trame (base banc-D 6bc88c2, trame `_trame` 386eb58) : 0 conflit ; 4 nouveaux
+  (Exemple.astro, onglet-neuf.mjs, check-charte.py, check-reste-autre-site.py) ; `check:statique` complété (charte,
+  reste-autre-site, relever-statique). Commits ea39928 (portage + contenu) et suivant (PLAN-TEST).
+- Specs : `ensuite` sur les 12 outils (spec + réponse), `reponse` pour faillite, DV, TPS, renouvellement I-765.
+  `dateExemple` NON posé : les dates d'exemple (personnage unique María, params.exemple) sont reprises telles quelles
+  par les textes `<Exemple>` des pages ; une date mobile dans l'outil contredirait l'exemple écrit. Aucune ne donne une
+  réponse principale déjà passée (asile : 12.1.2027).
+- Reproches du tour 01 : DACA = I-765 + I-821D 85 $ (G-1055 éd. 11/19/26, « General filing $85 », copie locale) ;
+  « Antes del 16 de octubre de 2026 era … (no cambió) » ; puce DACA ; aide C08 / C33. Faillite : réponse « Sí: por su
+  ingreso puede pedir el capítulo 7 » (707(b)(7)), alerte : tarifas du tribunal seulement, sans asesoría de crédito
+  (11 U.S.C. 109(h)(1), 180 jours, lu sur govinfo le 27/11), curso de finanzas (727(a)(11)), abogado — rien chiffré ;
+  « no somos un tribunal » sur la page faillite. Asile : « Lo que paga al presentar el asilo » quand 0 année ; alerte
+  du report en clair. Exemples chiffrés sortis des résumés vers `<Exemple>` (9 pages + accueil).
+- Liban (TPS) relu le 27/11 : page pays USCIS (05/29/2026, « Designated Through: Nov. 27, 2026 »), page TPS
+  (10/20/2026), API Federal Register (dernier avis 2026-10704 du 29.5.2026 ; 0 document USCIS « Lebanon » depuis le
+  1.9.2026 ; liste d'inspection publique du jour : rien). `lbRevisado` = 2026-11-27 ; dès le 28.11 l'outil affiche
+  « Fecha publicada ya pasada: verifique en USCIS ».
+- gen-legal-pages.py (trame) : la LSSI-CE n'est plus écrite en es-US (vérifié sur une copie), MAIS le script récrit
+  encore l'aviso legal corrigé à la main (l. 551 « compromiso de la Administración », l. 1272 chapeau) : ne pas le
+  relancer sur ce site.
+- Passage navigateur + captures : passage-03 en échec sur un geste (« choisir année 2026 » = valeur déjà affichée → écran
+  inchangé → ANOMALIE ; `captures.mjs` l. 150-156 ne tolère la valeur déjà affichée que pour `taper`, pas `choisir`) ;
+  passage-04 (geste retiré) : rc 0, check:navigateur vert, 0 erreur JS. Écrans relus : Rosa 21 juin 2027 + alerte du
+  report + « Lo que paga al presentar el asilo $100 » + étape suivante, exemple María replié ; Kevin DACA $555 (470 + 85,
+  « $470 (no cambió) »), boutons enfoncés ; Don Ernesto « Sí: por su ingreso puede pedir el capítulo 7 », alerte des
+  frais non couverts, étape suivante, « Borrar mi elección ».
+- Tour 02 : `reports/test-naif-2026-11-27-tour02`, version 7a69a78, 3 testeurs opus lancés.

@@ -28,7 +28,7 @@ bash ~/Documents/GitHub/_trame/test-naif/check-puis-captures.sh --sans-statique 
   ~/Documents/GitHub/a-publier/Mottalib-10M/tramitecalc.com/reports/test-naif-AAAA-MM-JJ-tourNN/captures \
   --langue=es-US --site=tramitecalc.com \
   /es/ /es/permiso-de-trabajo/ /es/asilo-politico/ /es/tps/ /es/formulario-i-765/ /es/itin/ /es/bancarrota/ \
-  --neuf '/es/asilo-politico/|taper=#outil-asilo-llD=20|choisir=#outil-asilo-llM=6|choisir=#outil-asilo-llA=2026' \
+  --neuf '/es/asilo-politico/|taper=#outil-asilo-llD=20|choisir=#outil-asilo-llM=6'  # année 2026 déjà affichée : la choisir = « écran inchangé » (anomalie) \
   --neuf '/es/permiso-de-trabajo/|cliquer=[data-rapide="4"]|cliquer=[data-boutons] button:has-text("Renovación")|cliquer=[data-boutons] button:has-text("En línea")' \
   --neuf '/es/bancarrota/|choisir=#outil-bancarrota-st=10|taper=#outil-bancarrota-hogar=2|taper=#outil-bancarrota-ing=2900'
 ```
