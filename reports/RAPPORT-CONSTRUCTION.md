@@ -221,3 +221,9 @@ Plan de test : `reports/PLAN-TEST.md`. Rien lancé dans un navigateur.
   « $470 (no cambió) »), boutons enfoncés ; Don Ernesto « Sí: por su ingreso puede pedir el capítulo 7 », alerte des
   frais non couverts, étape suivante, « Borrar mi elección ».
 - Tour 02 : `reports/test-naif-2026-11-27-tour02`, version 7a69a78, 3 testeurs opus lancés.
+- **Tour 02 VALIDÉ** : Rosa 8/8/7, Kevin 7/8/8, Don Ernesto 7/8/7 ; moyennes 7,3 / 8,0 / 7,3 (tour 01 : 7,3 / 7,7 / 6,3).
+  `check-test-naif.py` : 0 défaut. Reproches restants : asile (coût suivant et 105 $/an pas annoncés), faillite (coût
+  total et exonération non chiffrés : aucune source lue pour les cours / l'avocat ; chapitre 13 « moins cher »), DACA
+  (« antes … $470 » comparé au total de 555 $). Arrêt : aucune correction après le tour.
+- Défauts de factory : captures.mjs (choisir la valeur déjà affichée = anomalie), gen-legal-pages.py (récrit l'aviso
+  legal corrigé à la main, « la Administración »), `tailleTitre` coupe « ca-pítulo » dans le gros titre du résultat.
