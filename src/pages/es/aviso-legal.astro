@@ -13,14 +13,14 @@ const description = 'Titular, responsable de contenidos, alojamiento, ausencia d
 <PageLayout title={title} description={description} lang={lang} noindex={true} breadcrumbs={[{ label: 'Aviso legal' }]} showAuthor={false}>
   <div class="prose prose-slate max-w-none">
     <h1>Aviso legal</h1>
-    <p>Quién publica {SITE_URL}, quién lo aloja y qué límites tiene su contenido.</p>
+    <p>Información sobre el titular de {SITE_URL}.</p>
     <h2>Titular del sitio</h2>
     <LegalIdentity lang={lang} />
     <p>Responsable de los contenidos: {AUTHOR_NAME}.</p>
     <h2>Alojamiento</h2>
     <LegalIdentity mode="hosting" lang={lang} />
     <h2>Objeto del sitio y ausencia de asesoramiento</h2>
-    <p>El sitio ofrece gratis calculadoras y guías con fines informativos. Los resultados son estimaciones basadas en las normas y cuantías oficiales citadas en cada página; no son asesoramiento personalizado, ni una resolución, ni un compromiso de ninguna agencia del gobierno. Método y límites: <a href={route('method', lang)}>metodología</a>.</p>
+    <p>El sitio ofrece gratis calculadoras y guías con fines informativos. Los resultados son estimaciones basadas en las normas y cuantías oficiales citadas en cada página; no son asesoramiento personalizado, ni una resolución, ni un compromiso de la Administración. Método y límites: <a href={route('method', lang)}>metodología</a>.</p>
     <h2>Responsabilidad</h2>
     <p>Los parámetros se actualizan y los cálculos se comprueban con casos de referencia, sin garantía de ausencia de errores. El titular no responde de una decisión tomada solo a partir de una estimación. Los errores se comunican por la página de <a href={route('contact', lang)}>contacto</a>.</p>
     <h2>Propiedad intelectual</h2>

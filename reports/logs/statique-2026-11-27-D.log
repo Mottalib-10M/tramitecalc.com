@@ -1,0 +1,117 @@
+
+> tramitecalc.com@0.1.0 check:statique
+> python3 scripts/check-code.py . && npm run build && npx --no-install tsc --noEmit && npx vitest run && node scripts/typo-nbsp.mjs dist --check && node scripts/check-legal.mjs && python3 scripts/check-seo.py . && python3 scripts/check-unique.py . && python3 scripts/check-trame.py . && python3 scripts/check-liens.py . && node scripts/check-sources.mjs . && python3 scripts/check-simulateurs.py . && python3 scripts/check-hreflang.py . && python3 scripts/check-anglais.py . && python3 scripts/check-portefeuille.py . && python3 scripts/check-cookies.py . && node scripts/check-droits.mjs . && node scripts/check-copie.mjs . && python3 scripts/check-regles.py . && python3 scripts/check-motcle.py . && python3 scripts/check-charte.py . && python3 scripts/check-reste-autre-site.py . && bash $HOME/Documents/GitHub/_trame/test-naif/relever-statique.sh .
+
+check-code : 0 défaut (barre en bas, formateurs, tests sur dist/)
+
+> tramitecalc.com@0.1.0 build
+> astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist
+
+11:13:38 [types] Generated 84ms
+11:13:38 [build] output: "static"
+11:13:38 [build] mode: "static"
+11:13:38 [build] directory: /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/tramitecalc.com/dist/
+11:13:38 [build] Collecting build info...
+11:13:38 [build] ✓ Completed in 205ms.
+11:13:38 [build] Building static entrypoints...
+11:13:40 [vite] ✓ built in 2.48s
+11:13:42 [vite] ✓ built in 1.26s
+11:13:42 [build] Rearranging server assets...
+
+ generating static routes 
+11:13:42   ├─ /404.html (+30ms) 
+11:13:42   ├─ /embed/asylum-dates/index.html (+51ms) 
+11:13:42   ├─ /embed/fechas-de-asilo/index.html (+33ms) 
+11:13:42   ├─ /en/about/index.html (+9ms) 
+11:13:42   ├─ /en/contact/index.html (+14ms) 
+11:13:42   ├─ /en/cookies/index.html (+7ms) 
+11:13:42   ├─ /en/editorial-policy/index.html (+6ms) 
+11:13:42   ├─ /en/legal-notice/index.html (+6ms) 
+11:13:42   ├─ /en/method/index.html (+12ms) 
+11:13:42   ├─ /en/privacy/index.html (+7ms) 
+11:13:42   ├─ /en/widget/index.html (+12ms) 
+11:13:42   ├─ /en/work-permit-cost/index.html (+22ms) 
+11:13:42   ├─ /en/form-i-765-dates/index.html (+9ms) 
+11:13:42   ├─ /en/asylum-deadline-cost/index.html (+23ms) 
+11:13:42   ├─ /en/tps-status-by-country/index.html (+11ms) 
+11:13:42   ├─ /en/humanitarian-parole-cost/index.html (+7ms) 
+11:13:42   ├─ /en/u-visa-cost-length/index.html (+8ms) 
+11:13:42   ├─ /en/green-card-lottery-requirements/index.html (+6ms) 
+11:13:42   ├─ /en/how-to-get-an-itin/index.html (+9ms) 
+11:13:42   ├─ /en/h-2a-visa-worker-guarantees/index.html (+21ms) 
+11:13:42   ├─ /en/h-2b-visa-stay-limit/index.html (+12ms) 
+11:13:42   ├─ /en/bankruptcy-chapter-7-or-13/index.html (+9ms) 
+11:13:42   ├─ /en/index.html (+26ms) 
+11:13:42   ├─ /es/aviso-legal/index.html (+6ms) 
+11:13:42   ├─ /es/contacto/index.html (+4ms) 
+11:13:42   ├─ /es/cookies/index.html (+3ms) 
+11:13:42   ├─ /es/metodo/index.html (+5ms) 
+11:13:42   ├─ /es/politica-editorial/index.html (+4ms) 
+11:13:42   ├─ /es/privacidad/index.html (+4ms) 
+11:13:42   ├─ /es/sobre-nosotros/index.html (+4ms) 
+11:13:42   ├─ /es/widget/index.html (+6ms) 
+11:13:42   ├─ /es/permiso-de-trabajo/index.html (+6ms) 
+11:13:42   ├─ /es/formulario-i-765/index.html (+5ms) 
+11:13:42   ├─ /es/asilo-politico/index.html (+7ms) 
+11:13:42   ├─ /es/tps/index.html (+6ms) 
+11:13:42   ├─ /es/parole-humanitario/index.html (+4ms) 
+11:13:42   ├─ /es/visa-u/index.html (+6ms) 
+11:13:42   ├─ /es/loteria-green-card/index.html (+4ms) 
+11:13:42   ├─ /es/itin/index.html (+5ms) 
+11:13:42   ├─ /es/visa-h-2a/index.html (+6ms) 
+11:13:42   ├─ /es/visa-h-2b/index.html (+6ms) 
+11:13:42   ├─ /es/bancarrota/index.html (+5ms) 
+11:13:42   ├─ /es/index.html (+12ms) 
+11:13:42   ├─ /index.html (+11ms) 
+11:13:42 ✓ Completed in 536ms.
+
+11:13:42 [build] ✓ Completed in 4.60s.
+11:13:42 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+11:13:42 [build] 44 page(s) built in 4.89s
+11:13:42 [build] Complete!
+typo-nbsp: 8 espace(s) rendue(s) insécable(s) dans 3 page(s)
+check-snippets : 28 pages indexables, titres 50-60, descriptions 150-160, ordre des mots et unicite conformes
+
+ RUN  v4.1.12 /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/tramitecalc.com
+
+
+ Test Files  9 passed (9)
+      Tests  173 passed (173)
+   Start at  11:13:51
+   Duration  1.76s (transform 3.82s, setup 0ms, import 6.36s, tests 1.14s, environment 1ms)
+
+typo-nbsp: 0 espace(s) à corriger dans 0 page(s)
+typo-nbsp: 0 décimale(s) avec un point dans une langue à virgule
+typo-nbsp: 0 pourcentage(s) écrit(s) mal placé(s) : « 20 % » là où la langue écrit « 20% », ou après le nombre en turc, qui écrit « %20 » (souvent dans un composant React : corriger la source)
+typo-nbsp: 0 mot(s) français sans accent ou avec un accent faux
+Identité légale complète, aucune mention provisoire.
+. : 28 pages indexables, 0 à corriger
+
+. : 28 pages comparées, 0 paire(s) trop proches, 0 question(s) recyclée(s)
+
+. : 43 pages, 0 à corriger, 0 question(s) de FAQ recyclée(s)
+. : 47 pages, 0 cible(s) morte(s), 0 lien(s) a corriger, 0 route(s) vide(s)
+check-sources: 37 source(s) (37 vivante(s) il y a moins de 24 h, non redemandée(s)), 0 morte(s), 0 injoignable(s), 0 bloquée(s) aux robots
+. : 24 page(s) de contenu, 0 sans simulateur, 0 défaut(s) d'outil (doublon, citation)
+. : 28 pages, 28 avec hreflang, 0 à corriger
+. : 14 page(s) en langue locale, 0 sans version anglaise
+check-portefeuille : 0 paragraphe(s) copiés, 0 site(s) du portefeuille liés, 59 sites comparés.
+check-cookies : 0 défaut (45 pages, Clarity sur 0, GA4 sur 0, langues en, es)
+check-droits : 43 page(s) lues dans dist ; licences citées : aucune ; workflow planifié : non
+  (a) liens soumis à autorisation (citer l’organisme sans lien : titre, adresse en texte, date) : 0
+  (b) relais juridique présenté comme officiel (lien vers le texte officiel, ou « relais non officiel ») : 0
+  (c) copie web.archive.org présentée comme officielle (écrire « copie archivée du JJ/MM/AAAA ») : 0
+  (d) attribution de licence absente du pied de page : 0
+  (e) promesse de mise à jour sans workflow planifié (écrire « lu le JJ/MM/AAAA, mise à jour manuelle ») : 0
+check-droits : 0 défaut
+check-copie : sans objet (pas de data/textes-sources/*.txt)
+  trame        ok         site le plus proche : vorlagenrechner.de (23 % de blocs en commun)
+  chiffres     ok         date de mise à jour visible · 5 source(s) officielle(s) liée(s)
+  credibilite  ok         À propos lié · méthode liée
+  reseau       ok         liens vers : aucun site du portefeuille
+  publicite    ok         0 emplacement(s) publicitaire(s) sur l’accueil
+check-regles : 322 accueils comparés, 0 règle(s) KO ou à revoir
+check-motcle : 0/24 page(s) où le terme-clé du titre manque {}
+check-charte : 48 fichier(s), 24 couleur(s) de la charte, 0 couple(s) fond / texte trop pâle(s)
+check-reste-autre-site : 18 page(s) de service et légales, 0 reste(s) d’un autre site
+relever-statique : check:statique vert relevé pour ea39928 (reports/logs/.statique-ok)

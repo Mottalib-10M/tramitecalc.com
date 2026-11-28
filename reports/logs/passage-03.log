@@ -1,0 +1,16 @@
+--sans-statique : aucun statique vert relevé sur ce code exact, relancé
+1/3 check:statique → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/tramitecalc.com/reports/logs/tramitecalc.com-statique-2026-11-27T11-15-29.log
+verrou Playwright occupé (/Users/mottalib/Documents/GitHub/.playwright.lock) : en file d'attente, au plus 14400 s ; la commande partira seule
+verrou Playwright : toujours en attente (5 min)
+verrou Playwright : toujours en attente (10 min)
+verrou Playwright : toujours en attente (15 min)
+verrou Playwright pris : départ
+2/3 check:navigateur (sous verrou) → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/tramitecalc.com/reports/logs/tramitecalc.com-navigateur-2026-11-27T11-32-06.log
+port libre : 65010
+3/3 captures → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/tramitecalc.com/reports/logs/tramitecalc.com-captures-2026-11-27T11-32-06.log
+captures : /es/ → /es/, déjà capturée : ignorée
+découpe : pages coupées au plafond : 01-accueil-replis, 03-es-permiso-de-trabajo-replis, 04-es-asilo-politico-replis, 05-es-tps-replis, 06-es-formulario-i-765-replis, 07-es-itin-replis, 08-es-bancarrota-replis, 09-es-asilo-politico-20-6-2026-replis, 10-es-permiso-de-trabajo-4-Renovaci-n-En-l-replis, 11-es-bancarrota-10-2-2900-replis
+découpe : 99 image(s), 0 vide(s) retirée(s)
+découpe : 3 lot(s) de testeur écrits (lot-testeur-K.txt : son cas + accueil + menu + 3 page(s), le reste en référence)
+captures : 24 écran(s) de départ dans /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/tramitecalc.com/reports/test-naif-2026-11-27-tour02/captures · es-US America/New_York · erreurs JS : 0 · ANOMALIES : geste « choisir=#outil-asilo-llA=2026 » : écran inchangé
+rc=1

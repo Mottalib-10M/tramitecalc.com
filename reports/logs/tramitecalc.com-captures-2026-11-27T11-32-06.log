@@ -1,0 +1,5 @@
+captures : /es/ → /es/, déjà capturée : ignorée
+découpe : pages coupées au plafond : 01-accueil-replis, 03-es-permiso-de-trabajo-replis, 04-es-asilo-politico-replis, 05-es-tps-replis, 06-es-formulario-i-765-replis, 07-es-itin-replis, 08-es-bancarrota-replis, 09-es-asilo-politico-20-6-2026-replis, 10-es-permiso-de-trabajo-4-Renovaci-n-En-l-replis, 11-es-bancarrota-10-2-2900-replis
+découpe : 99 image(s), 0 vide(s) retirée(s)
+découpe : 3 lot(s) de testeur écrits (lot-testeur-K.txt : son cas + accueil + menu + 3 page(s), le reste en référence)
+captures : 24 écran(s) de départ dans /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/tramitecalc.com/reports/test-naif-2026-11-27-tour02/captures · es-US America/New_York · erreurs JS : 0 · ANOMALIES : geste « choisir=#outil-asilo-llA=2026 » : écran inchangé

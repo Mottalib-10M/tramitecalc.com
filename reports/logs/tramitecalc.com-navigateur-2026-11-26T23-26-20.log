@@ -1,0 +1,37 @@
+
+> tramitecalc.com@0.1.0 check:navigateur
+> $HOME/Documents/GitHub/_trame/avec-verrou-playwright.sh sh -c 'node scripts/check-layout.mjs . && node scripts/check-url-propre.mjs . && node scripts/check-premier-ecran.mjs . && node scripts/check-nombres.mjs . && node scripts/check-contraste.mjs . && node scripts/check-saisie.mjs .'
+
+check-layout: 28 pages × 4 largeurs, 0 défaut(s)
+check-url-propre: 28 page(s) du sitemap, 0 défaut(s)
+check-premier-ecran : 0 page(s) fautive(s) sur 24 page(s) à simulateur (28 pages lues)
+  28 page(s), 0 champ(s) mal formaté(s)
+check-contraste: 28 page(s), 28 texte(s) sous le seuil
+  /en/ — span « Sources: the USCIS G-1055 fee schedule, Federal Register not » : 1.07:1 < 4.5 (rgb(238, 242, 247) sur rgb(240, 253, 244), 13 px) [inline-flex items-center gap-1.5 rounded-full border border-]
+  /en/about/ — span « Sources: the USCIS G-1055 fee schedule, Federal Register not » : 1.07:1 < 4.5 (rgb(238, 242, 247) sur rgb(240, 253, 244), 13 px) [inline-flex items-center gap-1.5 rounded-full border border-]
+  /en/asylum-deadline-cost/ — span « Sources: the USCIS G-1055 fee schedule, Federal Register not » : 1.07:1 < 4.5 (rgb(238, 242, 247) sur rgb(240, 253, 244), 13 px) [inline-flex items-center gap-1.5 rounded-full border border-]
+  /en/bankruptcy-chapter-7-or-13/ — span « Sources: the USCIS G-1055 fee schedule, Federal Register not » : 1.07:1 < 4.5 (rgb(238, 242, 247) sur rgb(240, 253, 244), 13 px) [inline-flex items-center gap-1.5 rounded-full border border-]
+  /en/form-i-765-dates/ — span « Sources: the USCIS G-1055 fee schedule, Federal Register not » : 1.07:1 < 4.5 (rgb(238, 242, 247) sur rgb(240, 253, 244), 13 px) [inline-flex items-center gap-1.5 rounded-full border border-]
+  /en/green-card-lottery-requirements/ — span « Sources: the USCIS G-1055 fee schedule, Federal Register not » : 1.07:1 < 4.5 (rgb(238, 242, 247) sur rgb(240, 253, 244), 13 px) [inline-flex items-center gap-1.5 rounded-full border border-]
+  /en/h-2a-visa-worker-guarantees/ — span « Sources: the USCIS G-1055 fee schedule, Federal Register not » : 1.07:1 < 4.5 (rgb(238, 242, 247) sur rgb(240, 253, 244), 13 px) [inline-flex items-center gap-1.5 rounded-full border border-]
+  /en/h-2b-visa-stay-limit/ — span « Sources: the USCIS G-1055 fee schedule, Federal Register not » : 1.07:1 < 4.5 (rgb(238, 242, 247) sur rgb(240, 253, 244), 13 px) [inline-flex items-center gap-1.5 rounded-full border border-]
+  /en/how-to-get-an-itin/ — span « Sources: the USCIS G-1055 fee schedule, Federal Register not » : 1.07:1 < 4.5 (rgb(238, 242, 247) sur rgb(240, 253, 244), 13 px) [inline-flex items-center gap-1.5 rounded-full border border-]
+  /en/humanitarian-parole-cost/ — span « Sources: the USCIS G-1055 fee schedule, Federal Register not » : 1.07:1 < 4.5 (rgb(238, 242, 247) sur rgb(240, 253, 244), 13 px) [inline-flex items-center gap-1.5 rounded-full border border-]
+  /en/method/ — span « Sources: the USCIS G-1055 fee schedule, Federal Register not » : 1.07:1 < 4.5 (rgb(238, 242, 247) sur rgb(240, 253, 244), 13 px) [inline-flex items-center gap-1.5 rounded-full border border-]
+  /en/tps-status-by-country/ — span « Sources: the USCIS G-1055 fee schedule, Federal Register not » : 1.07:1 < 4.5 (rgb(238, 242, 247) sur rgb(240, 253, 244), 13 px) [inline-flex items-center gap-1.5 rounded-full border border-]
+  /en/u-visa-cost-length/ — span « Sources: the USCIS G-1055 fee schedule, Federal Register not » : 1.07:1 < 4.5 (rgb(238, 242, 247) sur rgb(240, 253, 244), 13 px) [inline-flex items-center gap-1.5 rounded-full border border-]
+  /en/work-permit-cost/ — span « Sources: the USCIS G-1055 fee schedule, Federal Register not » : 1.07:1 < 4.5 (rgb(238, 242, 247) sur rgb(240, 253, 244), 13 px) [inline-flex items-center gap-1.5 rounded-full border border-]
+  /es/ — span « Fuentes: tabla de tarifas G-1055 de USCIS, avisos del Federa » : 1.07:1 < 4.5 (rgb(238, 242, 247) sur rgb(240, 253, 244), 13 px) [inline-flex items-center gap-1.5 rounded-full border border-]
+  /es/asilo-politico/ — span « Fuentes: tabla de tarifas G-1055 de USCIS, avisos del Federa » : 1.07:1 < 4.5 (rgb(238, 242, 247) sur rgb(240, 253, 244), 13 px) [inline-flex items-center gap-1.5 rounded-full border border-]
+  /es/bancarrota/ — span « Fuentes: tabla de tarifas G-1055 de USCIS, avisos del Federa » : 1.07:1 < 4.5 (rgb(238, 242, 247) sur rgb(240, 253, 244), 13 px) [inline-flex items-center gap-1.5 rounded-full border border-]
+  /es/formulario-i-765/ — span « Fuentes: tabla de tarifas G-1055 de USCIS, avisos del Federa » : 1.07:1 < 4.5 (rgb(238, 242, 247) sur rgb(240, 253, 244), 13 px) [inline-flex items-center gap-1.5 rounded-full border border-]
+  /es/itin/ — span « Fuentes: tabla de tarifas G-1055 de USCIS, avisos del Federa » : 1.07:1 < 4.5 (rgb(238, 242, 247) sur rgb(240, 253, 244), 13 px) [inline-flex items-center gap-1.5 rounded-full border border-]
+  /es/loteria-green-card/ — span « Fuentes: tabla de tarifas G-1055 de USCIS, avisos del Federa » : 1.07:1 < 4.5 (rgb(238, 242, 247) sur rgb(240, 253, 244), 13 px) [inline-flex items-center gap-1.5 rounded-full border border-]
+  /es/metodo/ — span « Fuentes: tabla de tarifas G-1055 de USCIS, avisos del Federa » : 1.07:1 < 4.5 (rgb(238, 242, 247) sur rgb(240, 253, 244), 13 px) [inline-flex items-center gap-1.5 rounded-full border border-]
+  /es/parole-humanitario/ — span « Fuentes: tabla de tarifas G-1055 de USCIS, avisos del Federa » : 1.07:1 < 4.5 (rgb(238, 242, 247) sur rgb(240, 253, 244), 13 px) [inline-flex items-center gap-1.5 rounded-full border border-]
+  /es/permiso-de-trabajo/ — span « Fuentes: tabla de tarifas G-1055 de USCIS, avisos del Federa » : 1.07:1 < 4.5 (rgb(238, 242, 247) sur rgb(240, 253, 244), 13 px) [inline-flex items-center gap-1.5 rounded-full border border-]
+  /es/sobre-nosotros/ — span « Fuentes: tabla de tarifas G-1055 de USCIS, avisos del Federa » : 1.07:1 < 4.5 (rgb(238, 242, 247) sur rgb(240, 253, 244), 13 px) [inline-flex items-center gap-1.5 rounded-full border border-]
+  /es/tps/ — span « Fuentes: tabla de tarifas G-1055 de USCIS, avisos del Federa » : 1.07:1 < 4.5 (rgb(238, 242, 247) sur rgb(240, 253, 244), 13 px) [inline-flex items-center gap-1.5 rounded-full border border-]
+  /es/visa-h-2a/ — span « Fuentes: tabla de tarifas G-1055 de USCIS, avisos del Federa » : 1.07:1 < 4.5 (rgb(238, 242, 247) sur rgb(240, 253, 244), 13 px) [inline-flex items-center gap-1.5 rounded-full border border-]
+  /es/visa-h-2b/ — span « Fuentes: tabla de tarifas G-1055 de USCIS, avisos del Federa » : 1.07:1 < 4.5 (rgb(238, 242, 247) sur rgb(240, 253, 244), 13 px) [inline-flex items-center gap-1.5 rounded-full border border-]
+  /es/visa-u/ — span « Fuentes: tabla de tarifas G-1055 de USCIS, avisos del Federa » : 1.07:1 < 4.5 (rgb(238, 242, 247) sur rgb(240, 253, 244), 13 px) [inline-flex items-center gap-1.5 rounded-full border border-]
