@@ -10,7 +10,11 @@ const lang = 'en';
 const leido = displayDate(P.retrieved_at, 'en-US');
 ---
 <PageLayout title="TramiteCalc: who publishes these filing calculators" description="Who runs TramiteCalc, where the USCIS fees and time limits come from (G-1055, Federal Register, eCFR, IRS), what we are not and how to report an error to us." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path: route('about', lang) }])]} breadcrumbs={[{ label: 'About' }]}>
-  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">About TramiteCalc</h1></header>
+  <div class="hero mb-6">
+    <header class="mb-4">
+      <h1 class="text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">About TramiteCalc</h1>
+    </header>
+  </div>
   <div class="prose prose-slate max-w-none">
     <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
     <p>TramiteCalc is published by {AUTHOR_NAME}, an independent publisher based in France. The site answers two questions everyone asks before a filing in the United States: how much will I pay in total, and which dates are running against me.</p>

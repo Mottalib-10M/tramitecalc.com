@@ -99,7 +99,8 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
     <div data-chrome data-mini={kind} className="not-prose rechner-mini my-8 rounded-xl border border-accent-200 bg-white p-4 shadow-sm sm:p-5">
       <p className="text-base font-semibold text-navy-900">{title ?? spec.title}</p>
       <div className="mt-3 grid gap-5 sm:grid-cols-2 [&>*]:min-w-0">
-        <form className="space-y-3" onSubmit={(e) => e.preventDefault()}>
+        {/* Formulaire collant sur ordinateur (§17.2, seuil 250 px) : résultat bien plus long, plus de grand vide sous les champs. */}
+        <form className="space-y-3 lg:sticky lg:top-20 lg:self-start" onSubmit={(e) => e.preventDefault()}>
           {fixes.map((i) => (
             <p key={i.id} data-fixe className="flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-lg bg-accent-50 px-3 py-2 text-sm text-navy-700">
               <span>{avecValeur(lib.surCettePage, valeurAffichee(i, v[i.id], lang))}</span>

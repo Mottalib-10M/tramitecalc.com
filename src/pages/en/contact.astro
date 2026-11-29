@@ -10,8 +10,12 @@ const lang = 'en';
 const leido = displayDate(P.retrieved_at, 'en-US');
 ---
 <PageLayout title="Contact TramiteCalc: errors, method and embedding" description="Write to the publisher of TramiteCalc to report a fee or date that has changed, a rule we summed up badly or a question on method, or to embed the calculator." lang={lang} noindex={true} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <div class="hero mb-6">
+    <header class="mb-4">
+      <h1 class="text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">Contact</h1>
+    </header>
+  </div>
   <div class="prose prose-slate max-w-none">
-    <h1>Contact</h1>
     <p>One address, read every week: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We are not USCIS or attorneys: questions about your case go to USCIS, an immigration attorney or a DOJ-accredited representative.</p>
     <h2>Report an error</h2>
     <p>Tell us the figure and the official source that changed (USCIS page, Federal Register notice, regulation). Do not send your A-number, receipts or documents: we do not need them. The process is in the <a href={route('editorial', lang)}>editorial policy</a>.</p>

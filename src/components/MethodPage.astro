@@ -20,7 +20,11 @@ const sources = Object.values(P.sources);
 const ej = M.plazoAsilo(P.exemple.valeurs.llegada), rj = M.relojAsilo(P.exemple.valeurs.i589);
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: es ? 'Inicio' : 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
-  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
+  <div class="hero mb-6">
+    <header class="mb-4">
+      <h1 class="text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">{h1}</h1>
+    </header>
+  </div>
   {es ? (
   <div class="prose prose-slate max-w-none">
     <p>Cada cifra de las calculadoras está en un solo archivo de datos, con su fuente oficial, leída el {d(P.retrieved_at)}. Ninguna página escribe una cifra a mano. Calculamos con las reglas en vigor; una propuesta de regla se nombra como propuesta y no entra en el cálculo. No predecimos cuánto tarda USCIS: solo mostramos los plazos que fija un reglamento.</p>

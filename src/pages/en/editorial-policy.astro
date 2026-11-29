@@ -10,8 +10,12 @@ const lang = 'en';
 const leido = displayDate(P.retrieved_at, 'en-US');
 ---
 <PageLayout title="TramiteCalc editorial policy: sources and corrections" description="Where TramiteCalc's fees and time limits come from, who answers for them, how often they are re-read, and how we treat proposed rules, litigation and errors." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
+  <div class="hero mb-6">
+    <header class="mb-4">
+      <h1 class="text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">Editorial policy and corrections</h1>
+    </header>
+  </div>
   <div class="prose prose-slate max-w-none">
-    <h1>Editorial policy and corrections</h1>
     <p>A wrong fee gets a filing rejected by USCIS; a wrong date can cost a deadline. Here is where our figures come from and what we do when one is wrong.</p>
     <h2>Responsibility</h2><p>{AUTHOR_NAME} answers for every figure and every rule summed up on {SITE_NAMES[lang]}. If something does not match its source, write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
     <h2>Official sources only, read by us</h2>
