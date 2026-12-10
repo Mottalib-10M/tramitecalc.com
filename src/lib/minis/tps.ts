@@ -34,7 +34,7 @@ export default (l: L): MiniSpec => ({
         [T(l, 'Primer permiso de trabajo, en línea (opcional)', 'First work permit, online (optional)'), usd(ead.total, l)],
       ] : [[T(l, 'Protección por TPS', 'TPS protection'), pasada ? T(l, 'Sin confirmar después de esa fecha', 'Not confirmed after that date') : T(l, 'La designación ya no está vigente', 'The designation is no longer in effect')]],
       note: aviso(l),
-      sources: leido(l, T(l, `Página de USCIS sobre el TPS, revisada el ${fecha(t.paginaFecha, l)}; formulario G-1055, edición 11/30/26`, `USCIS TPS page, reviewed on ${fecha(t.paginaFecha, l)}; Form G-1055, edition 11/30/26`)),
+      sources: leido(l, T(l, `Página de USCIS sobre el TPS, revisada el ${fecha(t.paginaFecha, l)}; formulario G-1055, edición 11/30/26, releída el 10 de diciembre de 2026`, `USCIS TPS page, reviewed on ${fecha(t.paginaFecha, l)}; Form G-1055, edition 11/30/26, re-read on December 10, 2026`)),
     };
   },
 });

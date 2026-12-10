@@ -29,7 +29,7 @@ export default (l: L): MiniSpec => ({
       go: [T(l, 'Ver la página de USCIS sobre DACA', 'See the USCIS DACA page'), P.sources.daca.url],
       ensuite: { texte: T(l, `Pague las dos tarifas, la del I-765 y la del I-821D.${ren ? ` USCIS recomienda presentar la renovación entre ${P.daca.renovarDesdeDias} y ${P.daca.renovarHastaDias} días antes de que venza su DACA.` : ''}`, `Pay both fees, for Form I-765 and Form I-821D.${ren ? ` USCIS recommends filing the renewal ${P.daca.renovarDesdeDias} to ${P.daca.renovarHastaDias} days before your DACA expires.` : ''}`), lien: [T(l, 'DACA en USCIS →', 'DACA at USCIS →'), P.sources.daca.url] },
       note: aviso(l),
-      sources: leido(l, T(l, 'Formulario G-1055 de USCIS, edición 11/30/26 (I-765 código (c)(33) e I-821D); página de DACA de USCIS', 'USCIS Form G-1055, edition 11/30/26 (I-765 code (c)(33) and I-821D); USCIS DACA page')),
+      sources: leido(l, T(l, 'Formulario G-1055 de USCIS, edición 11/30/26 (I-765 código (c)(33) e I-821D), releída el 10 de diciembre de 2026; página de DACA de USCIS', 'USCIS Form G-1055, edition 11/30/26 (I-765 code (c)(33) and I-821D), re-read on December 10, 2026; USCIS DACA page')),
     };
     return {
       head: [T(l, 'Total a pagar con el formulario I-765', 'Total to pay with Form I-765'), usd(c.total, l)],
@@ -42,7 +42,7 @@ export default (l: L): MiniSpec => ({
       ensuite: { texte: T(l, 'Presente el formulario I-765 con esta tarifa, en línea o en papel; la página del formulario en USCIS explica cómo.', 'File Form I-765 with this fee, online or on paper; the form page at USCIS explains how.'), lien: [T(l, 'Formulario I-765 en USCIS →', 'Form I-765 at USCIS →'), P.sources.i765.url] },
       note: aviso(l),
       details: T(l, `Tarifas vigentes desde el ${fecha(P.fy['2027'].desde, l)} (año fiscal 2027). Si su permiso se basa en una solicitud de residencia (I-485) pendiente, la tarifa es otra y esta calculadora no la cubre. Los miembros de la clase Ms. L. no pagan la tarifa H.R. 1 del permiso por parole desde el ${fecha(P.msL, l)}.`, `Fees in force since ${fecha(P.fy['2027'].desde, l)} (fiscal year 2027). If your permit is based on a pending green card application (I-485), a different fee applies and this calculator does not cover it. Ms. L. class members have not owed the H.R. 1 fee on a parole-based permit since ${fecha(P.msL, l)}.`),
-      sources: leido(l, T(l, 'Formulario G-1055 de USCIS, edición 11/30/26, anexo C; aviso 91 FR 62540 del 1 de octubre de 2026', 'USCIS Form G-1055, edition 11/30/26, Appendix C; notice 91 FR 62540 of October 1, 2026')),
+      sources: leido(l, T(l, 'Formulario G-1055 de USCIS, edición 11/30/26 (anexo C), releída el 10 de diciembre de 2026; aviso 91 FR 62540 del 1 de octubre de 2026', 'USCIS Form G-1055, edition 11/30/26 (Appendix C), re-read on December 10, 2026; notice 91 FR 62540 of October 1, 2026')),
     };
   },
 });

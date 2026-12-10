@@ -24,7 +24,7 @@ export default (l: L): MiniSpec => ({
       ensuite: { texte: T(l, `Presente el formulario I-589 a más tardar el ${fecha(p.limite, l)}. Cuenta el día en que USCIS lo recibe, salvo que usted pruebe con documentos que lo envió por correo dentro del año.`, `File Form I-589 no later than ${fecha(p.limite, l)}. What counts is the day USCIS receives it, unless you show documentary proof that you mailed it within the year.`), lien: [T(l, 'Formulario I-589 en USCIS →', 'Form I-589 at USCIS →'), P.sources.i589.url] },
       note: aviso(l),
       details: T(l, `El plazo se cuenta desde su última llegada. La tarifa anual la pide USCIS por aviso y se paga en línea en ${P.asilo.aafPagoDias} días. Ninguna de las dos tarifas admite exención. Los miembros de la clase Ms. L. no las pagan desde el ${fecha(P.msL, l)}.`, `The year runs from your last arrival. USCIS bills the annual fee by notice, payable online within ${P.asilo.aafPagoDias} days. Neither fee can be waived. Ms. L. class members have not owed them since ${fecha(P.msL, l)}.`),
-      sources: leido(l, T(l, 'Reglamento 8 CFR 208.4(a)(2); formulario G-1055 de USCIS (edición 11/30/26); aviso 91 FR 62540', 'Regulation 8 CFR 208.4(a)(2); USCIS Form G-1055 (edition 11/30/26); notice 91 FR 62540')),
+      sources: leido(l, T(l, 'Reglamento 8 CFR 208.4(a)(2); formulario G-1055 de USCIS (edición 11/30/26, releída el 10 de diciembre de 2026); aviso 91 FR 62540', 'Regulation 8 CFR 208.4(a)(2); USCIS Form G-1055 (edition 11/30/26, re-read on December 10, 2026); notice 91 FR 62540')),
     };
   },
 });

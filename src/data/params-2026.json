@@ -619,7 +619,8 @@
     "es": "USCIS: Formulario G-1055, tabla de tarifas (edición 11/30/26)",
     "en": "USCIS: Form G-1055, Fee Schedule (edition 11/30/26)"
    },
-   "published": "2026-11-30"
+   "published": "2026-11-30",
+   "retrieved": "2026-12-10"
   },
   "fr2027": {
    "url": "https://www.federalregister.gov/d/2026-20187",
@@ -688,7 +689,8 @@
     "es": "USCIS: Estatus de Protección Temporal, países designados y terminados",
     "en": "USCIS: Temporary Protected Status, designated and terminated countries"
    },
-   "published": "2026-12-10"
+   "published": "2026-12-10",
+   "retrieved": "2026-12-10"
   },
   "frLb": {
    "url": "https://www.federalregister.gov/d/2026-10704",
@@ -704,7 +706,8 @@
     "es": "USCIS: TPS, país designado: Líbano",
     "en": "USCIS: Temporary Protected Status Designated Country: Lebanon"
    },
-   "published": "2026-12-10"
+   "published": "2026-12-10",
+   "retrieved": "2026-12-10"
   },
   "frLbFin": {
    "url": "https://www.federalregister.gov/public-inspection/2026-25329/temporary-protected-status-lebanon-termination-of-designation",
@@ -712,7 +715,8 @@
     "es": "Federal Register: terminación de la designación del Líbano para el TPS (documento 2026-25329, inspección pública)",
     "en": "Federal Register: termination of the designation of Lebanon for TPS (document 2026-25329, public inspection)"
    },
-   "published": "2026-12-10"
+   "published": "2026-12-10",
+   "retrieved": "2026-12-10"
   },
   "i821": {
    "url": "https://www.uscis.gov/i-821",
@@ -849,7 +853,8 @@
     "es": "Tribunales federales: tabla de tarifas varias de los tribunales de bancarrota",
     "en": "U.S. Courts: Bankruptcy Court Miscellaneous Fee Schedule"
    },
-   "published": "2026-12-01"
+   "published": "2026-12-01",
+   "retrieved": "2026-12-10"
   },
   "usc1930": {
    "url": "https://www.govinfo.gov/link/uscode/28/1930",

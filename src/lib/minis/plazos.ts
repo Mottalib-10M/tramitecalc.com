@@ -22,7 +22,7 @@ export default (l: L): MiniSpec => ({
       ],
       ensuite: { texte: T(l, `Presente el formulario I-589 a más tardar el ${fecha(p.limite, l)}; el permiso de trabajo se pide después, con el formulario I-765.`, `File Form I-589 no later than ${fecha(p.limite, l)}; the work permit comes after, on Form I-765.`), lien: [T(l, 'Formulario I-589 en USCIS →', 'Form I-589 at USCIS →'), P.sources.i589.url] },
       note: aviso(l),
-      sources: leido(l, T(l, 'Reglamento federal 8 CFR 208.4 y 208.7; tarifas del formulario G-1055 de USCIS, edición 11/30/26', 'Federal regulations 8 CFR 208.4 and 208.7; fees from USCIS Form G-1055, edition 11/30/26')),
+      sources: leido(l, T(l, 'Reglamento federal 8 CFR 208.4 y 208.7; tarifas del formulario G-1055 de USCIS, edición 11/30/26, releída el 10 de diciembre de 2026', 'Federal regulations 8 CFR 208.4 and 208.7; fees from USCIS Form G-1055, edition 11/30/26, re-read on December 10, 2026')),
     };
   },
 });
