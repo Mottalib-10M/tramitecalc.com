@@ -20,7 +20,7 @@ describe('asile', () => {
   it('150 et 180 jours après réception de l’I-589', () => { expect(M.relojAsilo('2026-03-02')).toEqual({ presentar: '2026-07-30', emitir: '2026-08-29' }); });
   it('coût : dépôt + frais annuels', () => { expect(M.costoAsilo(0).total).toBe(100); expect(M.costoAsilo(2)).toMatchObject({ anuales: 210, total: 310 }); expect(M.costoAsilo(1, '2026').total).toBe(202); });
 });
-describe('permis de travail (G-1055 édition 11/19/26, FY 2027)', () => {
+describe('permis de travail (G-1055 édition 11/30/26, FY 2027)', () => {
   const c = (...a: Parameters<typeof M.costoEad>) => M.costoEad(...a).total;
   it('asile', () => { expect(c('asilo', false, false)).toBe(570); expect(c('asilo', false, true)).toBe(570); expect(c('asilo', true, false)).toBe(795); expect(c('asilo', true, true)).toBe(745); });
   it('TPS et parole', () => { expect(c('tps', false, false)).toBe(1090); expect(c('parole', false, true)).toBe(1040); expect(c('tps', true, false)).toBe(800); expect(c('parole', true, true)).toBe(750); });
@@ -34,7 +34,7 @@ describe('permis de travail (G-1055 édition 11/19/26, FY 2027)', () => {
 });
 describe('TPS, parole, visa U, ITIN', () => {
   it('TPS', () => { expect(M.costoTps(true).total).toBe(550); expect(M.costoTps(false).total).toBe(30); expect(M.costoTps(true, '2026').total).toBe(540); expect(M.tpsDe('ve')?.estado).toBe('terminado'); expect(M.tpsDe('sv')?.estado).toBe('vigente'); });
-  it('TPS : date de fin publiée passée (Liban, 27.11.2026)', () => { const lb = M.tpsDe('lb')!; expect(M.tpsFechaPasada(lb, '2026-11-27')).toBe(false); expect(M.tpsFechaPasada(lb, '2026-11-28')).toBe(true); expect(M.tpsFechaPasada(M.tpsDe('sv')!, '2030-01-01')).toBe(false); });
+  it('TPS : date de fin publiée passée (Liban, terminaison au 12.02.2027)', () => { const lb = M.tpsDe('lb')!; expect(lb.fecha).toBe('2027-02-12'); expect(M.tpsFechaPasada(lb, '2027-02-12')).toBe(false); expect(M.tpsFechaPasada(lb, '2027-02-13')).toBe(true); expect(M.tpsFechaPasada(M.tpsDe('sv')!, '2030-01-01')).toBe(false); });
   it('parole', () => { expect(M.costoParole(false, false).total).toBe(1680); expect(M.costoParole(true, true)).toEqual({ i131: 580, parole: 1050, ead: 1040, total: 2670 }); });
   it('visa U', () => { expect(M.visaU('2026-03-10')).toEqual({ fin: '2030-03-10', ajusteDesde: '2029-03-10' }); });
   it('ITIN', () => {

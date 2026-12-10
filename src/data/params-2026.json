@@ -73,7 +73,7 @@
   "_src": "daca"
  },
  "tps": {
-  "paginaFecha": "2026-10-20",
+  "paginaFecha": "2026-12-10",
   "paises": [
    {
     "id": "sv",
@@ -87,8 +87,8 @@
     "es": "Líbano",
     "en": "Lebanon",
     "estado": "vigente",
-    "fecha": "2026-11-27",
-    "nota": "prorroga"
+    "fecha": "2027-02-12",
+    "nota": "terminacion"
    },
    {
     "id": "sd",
@@ -224,13 +224,16 @@
    }
   ],
   "lbAviso": "2026-05-29",
-  "lbRevisado": "2026-11-27",
+  "lbProrrogaHasta": "2026-11-27",
+  "lbTerminacionAviso": "2026-12-10",
+  "lbTerminacionPublicacion": "2026-12-14",
+  "lbRevisado": "2026-12-10",
   "venezuela2023": "2025-10-03",
   "venezuelaEad": "2026-10-02",
   "litigioVacatur": "2025-12-31",
   "litigioStay": "2026-02-09",
   "scotus": "2026-06-25",
-  "_src": "tps, tpsLb, frLb"
+  "_src": "tps, tpsLb, frLb, frLbFin (lus le 2026-12-10 : fin de désignation effective le 2027-02-12, EAD prolongés jusqu'à cette date ; publication au FR prévue le 2026-12-14)"
  },
  "visaU": {
   "tope": 10000,
@@ -285,7 +288,8 @@
    "ley": 235,
    "admin": 78
   },
-  "tarifasDesde": "2023-12-01",
+  "tarifasDesde": "2026-12-01",
+  "montosDesde": "2023-12-01",
   "exencionPobreza": 1.5,
   "mesesIngreso": 6,
   "medianaDesde": "2026-12-01",
@@ -612,10 +616,10 @@
   "g1055": {
    "url": "https://www.uscis.gov/g-1055",
    "label": {
-    "es": "USCIS: Formulario G-1055, tabla de tarifas (edición 11/19/26)",
-    "en": "USCIS: Form G-1055, Fee Schedule (edition 11/19/26)"
+    "es": "USCIS: Formulario G-1055, tabla de tarifas (edición 11/30/26)",
+    "en": "USCIS: Form G-1055, Fee Schedule (edition 11/30/26)"
    },
-   "published": "2026-11-19"
+   "published": "2026-11-30"
   },
   "fr2027": {
    "url": "https://www.federalregister.gov/d/2026-20187",
@@ -684,7 +688,7 @@
     "es": "USCIS: Estatus de Protección Temporal, países designados y terminados",
     "en": "USCIS: Temporary Protected Status, designated and terminated countries"
    },
-   "published": "2026-10-20"
+   "published": "2026-12-10"
   },
   "frLb": {
    "url": "https://www.federalregister.gov/d/2026-10704",
@@ -700,7 +704,15 @@
     "es": "USCIS: TPS, país designado: Líbano",
     "en": "USCIS: Temporary Protected Status Designated Country: Lebanon"
    },
-   "published": "2026-05-29"
+   "published": "2026-12-10"
+  },
+  "frLbFin": {
+   "url": "https://www.federalregister.gov/public-inspection/2026-25329/temporary-protected-status-lebanon-termination-of-designation",
+   "label": {
+    "es": "Federal Register: terminación de la designación del Líbano para el TPS (documento 2026-25329, inspección pública)",
+    "en": "Federal Register: termination of the designation of Lebanon for TPS (document 2026-25329, public inspection)"
+   },
+   "published": "2026-12-10"
   },
   "i821": {
    "url": "https://www.uscis.gov/i-821",
@@ -837,7 +849,7 @@
     "es": "Tribunales federales: tabla de tarifas varias de los tribunales de bancarrota",
     "en": "U.S. Courts: Bankruptcy Court Miscellaneous Fee Schedule"
    },
-   "published": "2023-12-01"
+   "published": "2026-12-01"
   },
   "usc1930": {
    "url": "https://www.govinfo.gov/link/uscode/28/1930",

@@ -23,7 +23,7 @@ export default (l: L): MiniSpec => ({
       ensuite: { texte: T(l, 'Presente el formulario I-131 con su tarifa; la tarifa de parole no se paga ahora, sino al entrar, si el parole se concede.', 'File Form I-131 with its fee; the parole fee is not paid now but on entry, if parole is granted.') },
       note: aviso(l),
       details: T(l, `Tarifas vigentes desde el ${fecha(P.fy['2027'].desde, l)}. El permiso de trabajo se pide aparte, con el formulario I-765, después de la aprobación. La tarifa de parole se cobra en cada entrada, salvo que el oficial de CBP determine que usted califica para una excepción.`, `Fees in force since ${fecha(P.fy['2027'].desde, l)}. The work permit is requested separately, on Form I-765, after approval. The parole fee is charged on each entry, unless the CBP officer determines that you qualify for an exception.`),
-      sources: leido(l, T(l, 'Formulario G-1055 de USCIS, edición 11/19/26, páginas 42 a 45 y anexo C; avisos 2026-20185 y 2026-20187 del Federal Register', 'USCIS Form G-1055, edition 11/19/26, pages 42 to 45 and Appendix C; Federal Register notices 2026-20185 and 2026-20187')),
+      sources: leido(l, T(l, 'Formulario G-1055 de USCIS, edición 11/30/26, páginas 42 a 45 y anexo C; avisos 2026-20185 y 2026-20187 del Federal Register', 'USCIS Form G-1055, edition 11/30/26, pages 42 to 45 and Appendix C; Federal Register notices 2026-20185 and 2026-20187')),
     };
   },
 });
