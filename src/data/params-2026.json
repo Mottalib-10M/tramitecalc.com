@@ -95,7 +95,8 @@
     "es": "Sudán",
     "en": "Sudan",
     "estado": "vigente",
-    "nota": "sinFecha"
+    "fecha": "2027-02-16",
+    "nota": "terminacionSd"
    },
    {
     "id": "ua",
@@ -227,6 +228,8 @@
   "lbProrrogaHasta": "2026-11-27",
   "lbTerminacionAviso": "2026-12-10",
   "lbTerminacionPublicacion": "2026-12-14",
+  "sdTerminacionPublicacion": "2026-12-17",
+  "sdRevisado": "2026-12-23",
   "lbRevisado": "2026-12-10",
   "venezuela2023": "2025-10-03",
   "venezuelaEad": "2026-10-02",
@@ -710,13 +713,22 @@
    "retrieved": "2026-12-10"
   },
   "frLbFin": {
-   "url": "https://www.federalregister.gov/public-inspection/2026-25329/temporary-protected-status-lebanon-termination-of-designation",
+   "url": "https://www.federalregister.gov/documents/2026/12/14/2026-25329/termination-of-the-designation-of-lebanon-for-temporary-protected-status",
    "label": {
-    "es": "Federal Register: terminación de la designación del Líbano para el TPS (documento 2026-25329, inspección pública)",
-    "en": "Federal Register: termination of the designation of Lebanon for TPS (document 2026-25329, public inspection)"
+    "es": "Federal Register: terminación de la designación del Líbano para el TPS (91 FR 82262)",
+    "en": "Federal Register: termination of the designation of Lebanon for TPS (91 FR 82262)"
    },
-   "published": "2026-12-10",
-   "retrieved": "2026-12-10"
+   "published": "2026-12-14",
+   "retrieved": "2026-12-23"
+  },
+  "frSdFin": {
+   "url": "https://www.federalregister.gov/documents/2026/12/17/2026-25758/termination-of-the-designation-of-sudan-for-temporary-protected-status",
+   "label": {
+    "es": "Federal Register: terminación de la designación de Sudán para el TPS (91 FR 83270)",
+    "en": "Federal Register: termination of the designation of Sudan for TPS (91 FR 83270)"
+   },
+   "published": "2026-12-17",
+   "retrieved": "2026-12-23"
   },
   "i821": {
    "url": "https://www.uscis.gov/i-821",

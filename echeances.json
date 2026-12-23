@@ -6,8 +6,8 @@
   {"page": "/es/permiso-de-trabajo/", "chiffre": "Frais H.R. 1 FY 2028 (EAD asile, parole, TPS)", "source": "USCIS, avis d'ajustement à l'inflation, Federal Register", "relireLe": "2027-10-01"},
   {"page": "/es/metodo/", "chiffre": "Frais H.R. 1 FY 2028 (« las próximas cifras se publicarán hacia el 1 de octubre de 2027 »)", "source": "USCIS, avis d'ajustement à l'inflation, Federal Register", "relireLe": "2027-10-01"},
   {"page": "/en/method/", "chiffre": "Frais H.R. 1 FY 2028 (next figures expected around October 1, 2027)", "source": "USCIS, avis d'ajustement à l'inflation, Federal Register", "relireLe": "2027-10-01"},
-  {"page": "/es/tps/", "chiffre": "Liban : n° 91 FR et date de publication de l'avis de fin de désignation (FR 2026-25329, publication prévue le 2026-12-14) ; remplacer la source frLbFin (inspection publique) par l'avis publié", "source": "Federal Register / USCIS", "relireLe": "2026-12-16"},
   {"page": "/es/tps/", "chiffre": "Liban : fin effective du TPS, passer en « terminado » (params-2026.json, tps.paises lb)", "source": "USCIS TPS Lebanon", "relireLe": "2027-02-12"},
-  {"page": "/es/tps/", "chiffre": "Annonce sur El Salvador, Soudan, Ukraine (« at the appropriate time »)", "source": "https://www.uscis.gov/humanitarian/temporary-protected-status", "relireLe": "2027-01-10"},
+  {"page": "/es/tps/", "chiffre": "Soudan : fin effective du TPS, passer en « terminado » (params-2026.json, tps.paises sd)", "source": "91 FR 83270, federalregister.gov/documents/2026/12/17/2026-25758/", "relireLe": "2027-02-16"},
+  {"page": "/es/tps/", "chiffre": "Annonce sur El Salvador et Ukraine (« at the appropriate time ») ; Soudan traité le 2026-12-23 (91 FR 83270) ; relire aussi l'API du Federal Register (terme « Temporary Protected Status »)", "source": "https://www.uscis.gov/humanitarian/temporary-protected-status", "relireLe": "2027-01-10"},
   {"page": "/es/bancarrota/", "chiffre": "Nouvelle table des médianes du U.S. Trustee Program", "source": "justice.gov/ust/means-testing", "relireLe": "2027-04-01"}
 ]
